@@ -24,6 +24,10 @@ public class GameMap {
         return cells[x][y];
     }
 
+    public Cell getNeighborCell(int dx, int dy) {
+        return getPlayer().getCell().getNeighbor(dx, dy);
+    }
+
     public void setPlayer(Player player) {
         this.player = player;
     }
@@ -39,4 +43,5 @@ public class GameMap {
     public int getHeight() {
         return height;
     }
+
 }
