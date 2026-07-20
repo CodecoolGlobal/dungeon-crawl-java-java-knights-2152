@@ -28,6 +28,10 @@ public class Tiles {
         tileMap.put("floor", new Tile(2, 0));
         tileMap.put("player", new Tile(27, 0));
         tileMap.put("skeleton", new Tile(29, 6));
+        tileMap.put("baseballBat", new Tile(0, 24));
+        tileMap.put("sword", new Tile(1, 31));
+        tileMap.put("armor", new Tile(0, 23));
+        tileMap.put("healthPotion", new Tile(16, 25));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {
