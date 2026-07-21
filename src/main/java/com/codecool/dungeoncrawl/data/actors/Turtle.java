@@ -9,7 +9,7 @@ public class Turtle extends Monster {
     }
 
     @Override
-    public void attack() {
+    public void attack(Cell nextCell) {
     }
 
     @Override
