@@ -2,7 +2,6 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.Drawable;
-import com.codecool.dungeoncrawl.data.GameMap;
 
 public abstract class Actor implements Drawable {
     protected Cell cell;
@@ -25,6 +24,10 @@ public abstract class Actor implements Drawable {
         cell = nextCell;
     }
 
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
     public int getHealth() {
         return health;
     }
@@ -40,4 +43,6 @@ public abstract class Actor implements Drawable {
     public int getY() {
         return cell.getY();
     }
+
+    public abstract void attack(Cell nextCell);
 }

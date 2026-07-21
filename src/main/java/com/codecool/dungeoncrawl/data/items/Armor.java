@@ -2,13 +2,13 @@ package com.codecool.dungeoncrawl.data.items;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Armor extends  Item {
+public class Armor extends Item {
 
     private int defenseValue;
 
     public Armor(Cell cell) {
         super(cell);
-        this.ability = Ability.ARMOR;
+        this.itemType = ItemType.ARMOR;
         this.defenseValue = 3;
     }
 
@@ -19,5 +19,10 @@ public class Armor extends  Item {
 
     public int getDefenseValue() {
         return defenseValue;
+    }
+
+    @Override
+    public int getAbility() {
+        return 0; //
     }
 }
