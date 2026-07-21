@@ -9,7 +9,7 @@ public class Skeleton extends Monster {
     }
 
     @Override
-    public void attack() {
+    public void attack(Cell nextCell) {
     }
 
     @Override

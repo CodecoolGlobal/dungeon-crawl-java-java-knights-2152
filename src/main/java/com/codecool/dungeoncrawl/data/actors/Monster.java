@@ -27,7 +27,7 @@ public abstract class Monster extends Actor {
     }
 
     @Override
-    public void attack() {
+    public void attack(Cell nextCell) {
 
     }
 }
