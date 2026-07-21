@@ -10,6 +10,7 @@ public class HealthPotion extends Item {
         super(cell);
         this.ability = Ability.HEALER;
         this.healAmount = 5;
+        this.itemName = "Health potion";
     }
 
     @Override

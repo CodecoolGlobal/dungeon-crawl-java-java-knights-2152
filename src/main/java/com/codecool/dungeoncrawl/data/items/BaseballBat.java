@@ -10,6 +10,7 @@ public class BaseballBat extends Item{
         super(cell);
         this.ability = Ability.WEAPON;
         this.damage = 3;
+        this.itemName = "Baseball bat";
     }
 
     @Override

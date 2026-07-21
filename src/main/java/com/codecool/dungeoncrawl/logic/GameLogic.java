@@ -29,6 +29,10 @@ public class GameLogic {
         return Integer.toString(map.getPlayer().getHealth());
     }
 
+    public String getPlayerInventory() {
+        return map.getPlayer().getItemsName();
+    }
+
 
     public GameMap getMap() {
         return map;
