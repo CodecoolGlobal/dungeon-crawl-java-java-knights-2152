@@ -5,6 +5,10 @@ import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.Player;
 import com.codecool.dungeoncrawl.data.actors.Skeleton;
+import com.codecool.dungeoncrawl.data.items.Armor;
+import com.codecool.dungeoncrawl.data.items.BaseballBat;
+import com.codecool.dungeoncrawl.data.items.HealthPotion;
+import com.codecool.dungeoncrawl.data.items.Sword;
 
 import java.io.InputStream;
 import java.util.Scanner;
@@ -37,6 +41,22 @@ public class MapLoader {
                         case 's':
                             cell.setType(CellType.FLOOR);
                             new Skeleton(cell);
+                            break;
+                        case 'b':
+                            cell.setType(CellType.FLOOR);
+                            new BaseballBat(cell);
+                            break;
+                        case 'w':
+                            cell.setType(CellType.FLOOR);
+                            new Sword(cell);
+                            break;
+                        case 'a':
+                            cell.setType(CellType.FLOOR);
+                            new Armor(cell);
+                            break;
+                        case 'h':
+                            cell.setType(CellType.FLOOR);
+                            new HealthPotion(cell);
                             break;
                         case '@':
                             cell.setType(CellType.FLOOR);
