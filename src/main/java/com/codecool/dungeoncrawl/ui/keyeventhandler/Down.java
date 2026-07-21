@@ -9,10 +9,6 @@ public class Down implements KeyHandler {
 
     @Override
     public void perform(KeyEvent event, GameMap map) {
-        if(code.equals(event.getCode())
-                && map.getNeighborCell(0, 1).getType().getTileName().equals("floor")
-                && map.getNeighborCell(0, 1).getActor() == null
-        )
-            map.getPlayer().move(0, 1);
+        if (code.equals(event.getCode())) map.getPlayer().move(0, 1);
     }
 }
