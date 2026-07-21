@@ -2,9 +2,10 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.Drawable;
+import com.codecool.dungeoncrawl.data.GameMap;
 
 public abstract class Actor implements Drawable {
-    private Cell cell;
+    protected Cell cell;
     private int health;
 
     public Actor(Cell cell, int health) {
@@ -14,6 +15,10 @@ public abstract class Actor implements Drawable {
     }
 
     public void move(int dx, int dy) {
+        if (!cell.getNeighbor(dx, dy).getType().getTileName().equals("floor")
+                || cell.getNeighbor(dx, dy).getActor() != null) {
+            return;
+        }
         Cell nextCell = cell.getNeighbor(dx, dy);
         cell.setActor(null);
         nextCell.setActor(this);

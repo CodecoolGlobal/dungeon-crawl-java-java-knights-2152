@@ -9,10 +9,6 @@ public class Right implements KeyHandler {
 
     @Override
     public void perform(KeyEvent event, GameMap map) {
-        if(code.equals(event.getCode())
-                && map.getNeighborCell(1, 0).getType().getTileName().equals("floor")
-                && map.getNeighborCell(1, 0).getActor() == null
-        )
-            map.getPlayer().move(1, 0);
+            if (code.equals(event.getCode())) map.getPlayer().move(1, 0);
+        }
     }
-}

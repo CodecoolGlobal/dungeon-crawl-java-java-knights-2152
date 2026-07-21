@@ -5,11 +5,16 @@ import com.codecool.dungeoncrawl.data.Drawable;
 
 public abstract class Item implements Drawable {
 
+    protected Ability ability;
     private Cell cell;
 
     public Item(Cell cell) {
         this.cell = cell;
         this.cell.setItem(this);
+    }
+
+    public Ability getAbility() {
+        return ability;
     }
 
     public Cell getCell() {
