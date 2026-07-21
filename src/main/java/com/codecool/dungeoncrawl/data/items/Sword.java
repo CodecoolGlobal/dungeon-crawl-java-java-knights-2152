@@ -8,7 +8,7 @@ public class Sword extends Item {
 
     public Sword(Cell cell) {
         super(cell);
-        this.ability = Ability.WEAPON;
+        this.itemType = ItemType.WEAPON;
         this.damage = 5;
         this.itemName = "Sword";
     }
@@ -19,6 +19,11 @@ public class Sword extends Item {
     }
 
     public int getDamage() {
+        return damage;
+    }
+
+    @Override
+    public int getAbility() {
         return damage;
     }
 }

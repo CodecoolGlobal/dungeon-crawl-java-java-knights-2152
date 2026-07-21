@@ -1,6 +1,6 @@
 package com.codecool.dungeoncrawl.data.items;
 
-public enum Ability {
+public enum ItemType {
     WEAPON,
     ARMOR,
     HEALER

@@ -2,9 +2,14 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Skeleton extends Actor {
-    public Skeleton(Cell cell) {
-        super(cell, 1);
+public class Skeleton extends Monster {
+
+    public Skeleton(Cell cell, MonsterType behavior, int health, int damage) {
+        super(cell, behavior, health, damage);
+    }
+
+    @Override
+    public void attack() {
     }
 
     @Override
