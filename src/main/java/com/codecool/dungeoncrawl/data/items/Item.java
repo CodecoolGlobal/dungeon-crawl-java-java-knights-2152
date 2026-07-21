@@ -5,7 +5,7 @@ import com.codecool.dungeoncrawl.data.Drawable;
 
 public abstract class Item implements Drawable {
 
-    protected Ability ability;
+    protected ItemType itemType;
     private Cell cell;
 
     public Item(Cell cell) {
@@ -13,8 +13,8 @@ public abstract class Item implements Drawable {
         this.cell.setItem(this);
     }
 
-    public Ability getAbility() {
-        return ability;
+    public ItemType getItemType() {
+        return itemType;
     }
 
     public Cell getCell() {
@@ -28,4 +28,6 @@ public abstract class Item implements Drawable {
     public int getY() {
         return cell.getY();
     }
+
+    public abstract int getAbility();
 }

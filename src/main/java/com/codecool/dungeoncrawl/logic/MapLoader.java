@@ -3,8 +3,7 @@ package com.codecool.dungeoncrawl.logic;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
-import com.codecool.dungeoncrawl.data.actors.Player;
-import com.codecool.dungeoncrawl.data.actors.Skeleton;
+import com.codecool.dungeoncrawl.data.actors.*;
 import com.codecool.dungeoncrawl.data.items.Armor;
 import com.codecool.dungeoncrawl.data.items.BaseballBat;
 import com.codecool.dungeoncrawl.data.items.HealthPotion;
@@ -40,7 +39,15 @@ public class MapLoader {
                             break;
                         case 's':
                             cell.setType(CellType.FLOOR);
-                            new Skeleton(cell);
+                            new Skeleton(cell, MonsterType.DEFENSIVE, 10, 10);
+                            break;
+                        case 't':
+                            cell.setType(CellType.FLOOR);
+                            new Turtle(cell, MonsterType.PEACEFUL, 3, 3);
+                            break;
+                        case 'g':
+                            cell.setType(CellType.FLOOR);
+                            new Ghost(cell, MonsterType.AGGRESSIVE, 10, 5);
                             break;
                         case 'b':
                             cell.setType(CellType.FLOOR);

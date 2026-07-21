@@ -8,7 +8,7 @@ public class HealthPotion extends Item {
 
     public HealthPotion(Cell cell) {
         super(cell);
-        this.ability = Ability.HEALER;
+        this.itemType = ItemType.HEALER;
         this.healAmount = 5;
     }
 
@@ -19,5 +19,9 @@ public class HealthPotion extends Item {
 
     public int getHealAmount() {
         return healAmount;
+    }
+
+    public int getAbility() {
+        return 0; //
     }
 }
