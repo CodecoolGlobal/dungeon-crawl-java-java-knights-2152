@@ -3,7 +3,9 @@ package com.codecool.dungeoncrawl.ui.elements;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
 
 public class StatusPane {
     public static final int RIGHT_PANEL_WIDTH = 200;
@@ -11,11 +13,18 @@ public class StatusPane {
     private GridPane ui;
     private Label healthTextLabel;
     private Label healthValueLabel;
+    private Label inventoryTextLabel;
+    private Label inventoryListLabel;
 
     public StatusPane() {
         ui = new GridPane();
         healthTextLabel = new Label("Health: ");
         healthValueLabel = new Label();
+
+        inventoryTextLabel = new Label("Inventory: ");
+        inventoryListLabel = new Label();
+        inventoryListLabel.setWrapText(true);
+        inventoryListLabel.setMaxWidth(RIGHT_PANEL_WIDTH - 2 * RIGHT_PANEL_PADDING);
     }
 
     public BorderPane build() {
@@ -23,8 +32,20 @@ public class StatusPane {
         ui.setPrefWidth(RIGHT_PANEL_WIDTH);
         ui.setPadding(new Insets(RIGHT_PANEL_PADDING));
 
+        ColumnConstraints labelColumn = new ColumnConstraints();
+        labelColumn.setMinWidth(70);
+        labelColumn.setPrefWidth(70);
+
+        ColumnConstraints valueColumn = new ColumnConstraints();
+        valueColumn.setHgrow(Priority.ALWAYS);
+
+        ui.getColumnConstraints().addAll(labelColumn, valueColumn);
+
         ui.add(healthTextLabel, 0, 0);
         ui.add(healthValueLabel, 1, 0);
+
+        ui.add(inventoryTextLabel, 0, 1);
+        ui.add(inventoryListLabel, 1, 1);
 
         BorderPane borderPane = new BorderPane();
         borderPane.setRight(ui);
@@ -33,5 +54,9 @@ public class StatusPane {
 
     public void setHealthValue(String text) {
         healthValueLabel.setText(text);
+    }
+
+    public void setInventoryList(String text) {
+        inventoryListLabel.setText(text);
     }
 }

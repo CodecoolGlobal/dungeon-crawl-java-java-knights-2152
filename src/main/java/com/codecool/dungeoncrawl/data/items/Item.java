@@ -7,6 +7,7 @@ public abstract class Item implements Drawable {
 
     protected ItemType itemType;
     private Cell cell;
+    String itemName;
 
     public Item(Cell cell) {
         this.cell = cell;
@@ -29,5 +30,8 @@ public abstract class Item implements Drawable {
         return cell.getY();
     }
 
+    public String  getItemName() {
+        return itemName;
+    }
     public abstract int getAbility();
 }

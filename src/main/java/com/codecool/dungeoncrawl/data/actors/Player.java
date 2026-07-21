@@ -6,6 +6,7 @@ import com.codecool.dungeoncrawl.data.items.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Player extends Actor {
 
@@ -25,6 +26,12 @@ public class Player extends Actor {
 
     public List<Item> getInventory() {
         return Collections.unmodifiableList(inventory);
+    }
+
+    public String getItemsName() {
+        return inventory.stream()
+                .map(Item::getItemName)
+                .collect(Collectors.joining(", "));
     }
 
     public void addItem(Item item) {
