@@ -39,7 +39,7 @@ public class MapLoader {
                             break;
                         case 's':
                             cell.setType(CellType.FLOOR);
-                            new Skeleton(cell, MonsterType.DEFENSIVE, 10, 10);
+                            new Skeleton(cell, MonsterType.DEFENSIVE, 10, 8);
                             break;
                         case 't':
                             cell.setType(CellType.FLOOR);
@@ -47,7 +47,7 @@ public class MapLoader {
                             break;
                         case 'g':
                             cell.setType(CellType.FLOOR);
-                            new Ghost(cell, MonsterType.AGGRESSIVE, 10, 5);
+                            new Ghost(cell, MonsterType.AGGRESSIVE, 42, 5);
                             break;
                         case 'b':
                             cell.setType(CellType.FLOOR);

@@ -24,6 +24,6 @@ public class Armor extends Item {
 
     @Override
     public int getAbility() {
-        return 0; //
+        return getDefenseValue();
     }
 }

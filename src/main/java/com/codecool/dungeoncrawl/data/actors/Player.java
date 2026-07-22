@@ -4,20 +4,18 @@ import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.items.*;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class Player extends Actor {
 
     private final List<Item> inventory;
-    private int damage;
     private int armory;
 
     public Player(Cell cell) {
-        super(cell, 10);
-        inventory = new ArrayList<>();
-        damage = 5;
+        super(cell, 10, 5);
+        this.inventory = new ArrayList<>();
+        this.armory = 0;
     }
 
     public String getTileName() {
@@ -25,7 +23,7 @@ public class Player extends Actor {
     }
 
     public List<Item> getInventory() {
-        return Collections.unmodifiableList(inventory);
+        return inventory;
     }
 
     public String getItemsName() {
@@ -44,44 +42,59 @@ public class Player extends Actor {
 
     @Override
     public void move(int dx, int dy) {
-        if (!cell.getNeighbor(dx, dy).getType().getTileName().equals("floor")
-                || cell.getNeighbor(dx, dy).getActor() != null) {
-            return;
-        }
-
         Cell nextCell = cell.getNeighbor(dx, dy);
-        cell.setActor(null);
 
         if (cell.getNeighbor(dx, dy).getActor() instanceof Monster) {
             attack(nextCell);
         }
 
-        nextCell.setActor(this);
-        cell = nextCell;
-
-        if (cell.getItem() != null) {
-            addItem(cell.getItem());
-            cell.setItem(null);
-            System.out.println(getInventory().toString());
+        if (isNeighborCellInvalid(dx, dy)) {
+            return;
         }
+
+        setActorToNextCell(nextCell);
+
+        addCellItemToInventory();
     }
 
     @Override
     public void attack(Cell nextCell) {
-        for (Item item : inventory) {
-            if (item.getItemType().equals(ItemType.WEAPON)) {
-                if (item.getAbility() >= damage) {
-                    damage = item.getAbility();
-                }
-            }
-        }
+        Actor attackedTarget = nextCell.getActor();
+        calculateAbilities();
+
         // Monster health lecsökken a mi damageünk számával
-        int monsterNewHealth = nextCell.getActor().getHealth() - damage;
-        nextCell.getActor().setHealth(monsterNewHealth);
+        int monsterNewHealth = attackedTarget.getHealth() - getDamage();
+        attackedTarget.setHealth(monsterNewHealth);
 
         // Mi megsebződünk a monster damage számával mínusz az armor értéke
-        if (monsterNewHealth > 0 && nextCell.getActor() instanceof Monster) {
-            setHealth(getHealth() - ((Monster) nextCell.getActor()).getDamage());
+        if (nextCell.getActor() instanceof Monster) {
+            if (monsterNewHealth > 0) {
+                setHealth(getHealth() - (nextCell.getActor()).getDamage() + armory);
+            } else {
+                nextCell.setActor(null);
+            }
+        }
+    }
+
+    private void calculateAbilities() {
+        for (Item item : inventory) {
+            if (item.getItemType().equals(ItemType.WEAPON)) {
+                if (item.getAbility() >= getDamage()) {
+                    setDamage(item.getAbility());
+                }
+            }
+            if (item.getItemType().equals(ItemType.ARMOR)) {
+                armory += item.getAbility();
+            }
+        }
+        System.out.println("Damage: " + getDamage());
+        System.out.println("Armory: " + armory);
+    }
+
+    private void addCellItemToInventory() {
+        if (cell.getItem() != null) {
+            addItem(cell.getItem());
+            cell.setItem(null);
         }
     }
 }

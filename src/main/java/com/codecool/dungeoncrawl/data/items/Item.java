@@ -33,5 +33,6 @@ public abstract class Item implements Drawable {
     public String  getItemName() {
         return itemName;
     }
+
     public abstract int getAbility();
 }
