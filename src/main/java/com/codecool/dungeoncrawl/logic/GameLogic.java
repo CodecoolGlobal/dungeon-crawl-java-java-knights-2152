@@ -1,10 +1,12 @@
 package com.codecool.dungeoncrawl.logic;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 
 public class GameLogic {
     private GameMap map;
+    private final GameDatabaseManager databaseManager = new GameDatabaseManager();
 
     public GameLogic() {
         this.map = MapLoader.loadMap();
@@ -36,6 +38,20 @@ public class GameLogic {
 
     public GameMap getMap() {
         return map;
+    }
+
+    public void checkSaveOrLoad(){
+        Cell currentCell = map.getPlayer().getCell();
+
+        if (currentCell.getType() == CellType.SAVE) {
+            databaseManager.save(map);
+        } else if (currentCell.getType() == CellType.LOAD) {
+            GameMap loadedMap = databaseManager.load();
+            if (loadedMap != null) {
+                this.map = loadedMap;
+            }
+        }
+
     }
 
 

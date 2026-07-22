@@ -27,8 +27,12 @@ public abstract class Actor implements Drawable {
     }
 
     public boolean isNeighborCellInvalid(int dx, int dy) {
-        return (!cell.getNeighbor(dx, dy).getType().getTileName().equals("floor")
-                || cell.getNeighbor(dx, dy).getActor() != null);
+        String tileName = cell.getNeighbor(dx, dy).getType().getTileName();
+        boolean isWalkable = tileName.equals("floor")
+                || tileName.equals("load")
+                || tileName.equals("save");
+
+        return !isWalkable || cell.getNeighbor(dx, dy).getActor() != null;
     }
 
     protected void setActorToNextCell(Cell nextCell) {
