@@ -13,9 +13,19 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 public class MapLoader {
+
     public static GameMap loadMap() {
         InputStream is = MapLoader.class.getResourceAsStream("/map.txt");
         Scanner scanner = new Scanner(is);
+        return loadMap(scanner);
+    }
+
+    public static GameMap loadMap(String mapText) {
+        Scanner scanner = new Scanner(mapText);
+        return loadMap(scanner);
+    }
+
+    private static GameMap loadMap(Scanner scanner) {
         int width = scanner.nextInt();
         int height = scanner.nextInt();
 
@@ -77,5 +87,4 @@ public class MapLoader {
         }
         return map;
     }
-
 }
