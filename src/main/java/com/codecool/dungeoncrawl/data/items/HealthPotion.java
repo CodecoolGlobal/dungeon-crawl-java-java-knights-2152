@@ -23,6 +23,6 @@ public class HealthPotion extends Item {
     }
 
     public int getAbility() {
-        return 0; //
+        return getHealAmount();
     }
 }
