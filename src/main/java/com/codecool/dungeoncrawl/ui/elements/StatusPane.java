@@ -15,6 +15,8 @@ public class StatusPane {
     private Label healthValueLabel;
     private Label inventoryTextLabel;
     private Label inventoryListLabel;
+    private Label playerDamageTextLabel;
+    private Label playerDamageValueLabel;
 
     public StatusPane() {
         ui = new GridPane();
@@ -25,6 +27,10 @@ public class StatusPane {
         inventoryListLabel = new Label();
         inventoryListLabel.setWrapText(true);
         inventoryListLabel.setMaxWidth(RIGHT_PANEL_WIDTH - 2 * RIGHT_PANEL_PADDING);
+
+        playerDamageTextLabel = new Label("Player damage: ");
+        playerDamageTextLabel.setWrapText(true);
+        playerDamageValueLabel = new Label();
     }
 
     public BorderPane build() {
@@ -47,6 +53,9 @@ public class StatusPane {
         ui.add(inventoryTextLabel, 0, 1);
         ui.add(inventoryListLabel, 1, 1);
 
+        ui.add(playerDamageTextLabel, 0, 2);
+        ui.add(playerDamageValueLabel, 1, 2);
+
         BorderPane borderPane = new BorderPane();
         borderPane.setRight(ui);
         return borderPane;
@@ -58,5 +67,9 @@ public class StatusPane {
 
     public void setInventoryList(String text) {
         inventoryListLabel.setText(text);
+    }
+
+    public void setPlayerDamageValueLabel(String text) {
+        playerDamageValueLabel.setText(text);
     }
 }
