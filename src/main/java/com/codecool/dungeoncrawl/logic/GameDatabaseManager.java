@@ -72,12 +72,16 @@ public class GameDatabaseManager {
             }
 
             String mapData = resultSet.getString("map_data");
+            int playerX = resultSet.getInt("player_x");
+            int playerY = resultSet.getInt("player_y");
             int playerHealth = resultSet.getInt("player_health");
             String inventoryData = resultSet.getString("inventory");
 
             GameMap map = MapLoader.loadMap(mapData);
-            Player player = map.getPlayer();
+
+            Player player = new Player(map.getCell(playerX, playerY));
             player.setHealth(playerHealth);
+            map.setPlayer(player);
 
             if (inventoryData != null && !inventoryData.isEmpty()) {
                 String[] itemNames = inventoryData.split(", ");
@@ -110,9 +114,7 @@ public class GameDatabaseManager {
     }
 
     private static char cellToChar(Cell cell) {
-        if (cell.getActor() instanceof Player) {
-            return '@';
-        } else if (cell.getActor() instanceof Skeleton) {
+        if (cell.getActor() instanceof Skeleton) {
             return 's';
         } else if (cell.getActor() instanceof Turtle) {
             return 't';
@@ -133,6 +135,10 @@ public class GameDatabaseManager {
                 return '#';
             case FLOOR:
                 return '.';
+            case SAVE:
+                return 'm';
+            case LOAD:
+                return 'l';
             case EMPTY:
             default:
                 return ' ';
@@ -160,8 +166,10 @@ public class GameDatabaseManager {
         temporaryCell.setItem(null); // ne maradjon a földön, a player zsebében lesz
         return item;
     }
+}
 
-    public static void main(String[] args) {
+
+    /*public static void main(String[] args) {
         GameDatabaseManager manager = new GameDatabaseManager();
         manager.createTableIfNotExists();
 
@@ -190,5 +198,5 @@ public class GameDatabaseManager {
         System.out.println("Player health: " + loadedPlayer.getHealth());
         System.out.println("Inventory: " + loadedPlayer.getItemsName());
         System.out.println("Map mérete: " + loadedMap.getWidth() + "x" + loadedMap.getHeight());
-    }
-}
+
+    }*/

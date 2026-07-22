@@ -34,6 +34,8 @@ public class Tiles {
         tileMap.put("healthPotion", new Tile(16, 25));
         tileMap.put("turtle", new Tile(27, 5));
         tileMap.put("ghost", new Tile(27, 8));
+        tileMap.put("save", new Tile(24, 31));
+        tileMap.put("load", new Tile(30, 30));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

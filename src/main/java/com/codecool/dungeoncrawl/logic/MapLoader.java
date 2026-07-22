@@ -75,6 +75,12 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
                             break;
+                        case 'm':
+                            cell.setType(CellType.SAVE);
+                            break;
+                        case 'l':
+                            cell.setType(CellType.LOAD);
+                            break;
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
