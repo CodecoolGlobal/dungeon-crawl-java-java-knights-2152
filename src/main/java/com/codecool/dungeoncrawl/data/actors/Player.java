@@ -22,6 +22,11 @@ public class Player extends Actor {
         return "player";
     }
 
+    @Override
+    public String toString() {
+        return "PLAYER";
+    }
+
     public List<Item> getInventory() {
         return inventory;
     }
@@ -87,8 +92,6 @@ public class Player extends Actor {
                 armory += item.getAbility();
             }
         }
-        System.out.println("Damage: " + getDamage());
-        System.out.println("Armory: " + armory);
     }
 
     private void addCellItemToInventory() {

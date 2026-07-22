@@ -9,6 +9,11 @@ public class Skeleton extends Monster {
     }
 
     @Override
+    public String toString() {
+        return "SKELETON";
+    }
+
+    @Override
     public void attack(Cell nextCell) {
     }
 

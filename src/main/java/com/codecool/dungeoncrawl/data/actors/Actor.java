@@ -70,4 +70,5 @@ public abstract class Actor implements Drawable {
     }
 
     public abstract void attack(Cell nextCell);
+    public abstract String toString();
 }

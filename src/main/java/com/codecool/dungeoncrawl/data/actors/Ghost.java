@@ -9,6 +9,11 @@ public class Ghost extends Monster {
     }
 
     @Override
+    public String toString() {
+        return "GHOST";
+    }
+
+    @Override
     public void attack(Cell nextCell) {
     }
 
