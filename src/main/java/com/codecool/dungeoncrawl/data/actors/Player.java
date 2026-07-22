@@ -69,7 +69,7 @@ public class Player extends Actor {
         // Mi megsebződünk a monster damage számával mínusz az armor értéke
         if (nextCell.getActor() instanceof Monster) {
             if (monsterNewHealth > 0) {
-                setHealth(getHealth() - (nextCell.getActor()).getDamage() + armory);
+                setHealth(getHealth() - ((nextCell.getActor()).getDamage() + armory));
             } else {
                 nextCell.setActor(null);
             }

@@ -33,4 +33,8 @@ public class MainStage {
     public void setInventoryListText(String text) {
         this.statusPane.setInventoryList(text);
     }
+
+    public void setDamageValueText(String text) {
+        this.statusPane.setPlayerDamageValueLabel(text);
+    }
 }

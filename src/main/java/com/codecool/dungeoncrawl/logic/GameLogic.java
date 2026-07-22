@@ -39,4 +39,7 @@ public class GameLogic {
     }
 
 
+    public String getPlayerDamage() {
+        return Integer.toString(map.getPlayer().getDamage());
+    }
 }
