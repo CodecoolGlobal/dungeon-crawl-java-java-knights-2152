@@ -6,19 +6,32 @@ import com.codecool.dungeoncrawl.data.Drawable;
 public abstract class Actor implements Drawable {
     protected Cell cell;
     private int health;
+    private int damage;
 
-    public Actor(Cell cell, int health) {
+    public Actor(Cell cell, int health, int damage) {
         this.cell = cell;
         this.cell.setActor(this);
         this.health = health;
+        this.damage = damage;
     }
 
     public void move(int dx, int dy) {
-        if (!cell.getNeighbor(dx, dy).getType().getTileName().equals("floor")
-                || cell.getNeighbor(dx, dy).getActor() != null) {
+        if (isNeighborCellInvalid(dx, dy)) {
             return;
         }
+
         Cell nextCell = cell.getNeighbor(dx, dy);
+        cell.setActor(null);
+        nextCell.setActor(this);
+        cell = nextCell;
+    }
+
+    public boolean isNeighborCellInvalid(int dx, int dy) {
+        return (!cell.getNeighbor(dx, dy).getType().getTileName().equals("floor")
+                || cell.getNeighbor(dx, dy).getActor() != null);
+    }
+
+    protected void setActorToNextCell(Cell nextCell) {
         cell.setActor(null);
         nextCell.setActor(this);
         cell = nextCell;
@@ -30,6 +43,14 @@ public abstract class Actor implements Drawable {
 
     public int getHealth() {
         return health;
+    }
+
+    public void setDamage(int damage) {
+        this.damage = damage;
+    }
+
+    public int getDamage() {
+        return damage;
     }
 
     public Cell getCell() {
