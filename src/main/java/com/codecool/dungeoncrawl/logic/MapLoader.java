@@ -1,5 +1,7 @@
 package com.codecool.dungeoncrawl.logic;
 
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainType;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
@@ -43,6 +45,19 @@ public class MapLoader {
                             break;
                         case '#':
                             cell.setType(CellType.WALL);
+                            break;
+                        case 'f':
+                            cell.setType(CellType.WALL);
+                            new TerrainObject(cell, TerrainType.TREE);
+
+                            break;
+                        case 'v':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.WATER);
+                            break;
+                        case '=':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.BRIDGE);
                             break;
                         case '.':
                             cell.setType(CellType.FLOOR);
