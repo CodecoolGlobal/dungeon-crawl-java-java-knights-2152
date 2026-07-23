@@ -6,10 +6,7 @@ import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.*;
-import com.codecool.dungeoncrawl.data.items.Armor;
-import com.codecool.dungeoncrawl.data.items.BaseballBat;
-import com.codecool.dungeoncrawl.data.items.HealthPotion;
-import com.codecool.dungeoncrawl.data.items.Sword;
+import com.codecool.dungeoncrawl.data.items.*;
 
 import java.io.InputStream;
 import java.util.Scanner;
@@ -55,7 +52,7 @@ public class MapLoader {
                             new TerrainObject(cell, TerrainType.DIFFTREE);
                             break;
                         case 'o':
-                            cell.setType(CellType.WALL);
+                            cell.setType(CellType.DOOR); // ternary operatorral megcsinalni, ha nincs key az inventoryba akk wall, ha van akk floor
                             new TerrainObject(cell, TerrainType.DOOR);
                             break;
                         case 'v':
@@ -100,6 +97,10 @@ public class MapLoader {
                         case 'h':
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
+                            break;
+                        case 'k':
+                            cell.setType(CellType.FLOOR);
+                            new Key(cell);
                             break;
                         case 'm':
                             cell.setType(CellType.SAVE);

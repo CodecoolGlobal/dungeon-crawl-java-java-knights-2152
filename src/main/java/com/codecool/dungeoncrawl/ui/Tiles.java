@@ -42,7 +42,8 @@ public class Tiles {
         tileMap.put("bridge", new Tile(6,5));
         tileMap.put("road", new Tile(19,1));
         tileMap.put("diffTree", new Tile(4,1));
-        tileMap.put("door", new Tile(4,9));
+        tileMap.put("door", new Tile(3,9));
+        tileMap.put("key", new Tile(16,23));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {
