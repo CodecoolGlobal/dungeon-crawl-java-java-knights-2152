@@ -9,6 +9,11 @@ public class Web extends Monster {
     }
 
     @Override
+    public String toString() {
+        return "TURTLE";
+    }
+
+    @Override
     public void attack(Cell nextCell) {
     }
 

@@ -36,6 +36,9 @@ public class Tiles {
         tileMap.put("ghost", new Tile(27, 8));
         tileMap.put("tree", new Tile(0,1));
         tileMap.put("water", new Tile(8,5));
+        tileMap.put("bridge", new Tile(7,5));
+        tileMap.put("save", new Tile(24, 31));
+        tileMap.put("load", new Tile(30, 30));
         tileMap.put("bridge", new Tile(6,5));
         tileMap.put("road", new Tile(19,1));
         tileMap.put("diffTree", new Tile(4,1));
