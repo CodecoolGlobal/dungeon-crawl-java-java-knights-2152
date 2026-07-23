@@ -37,6 +37,8 @@ public class Tiles {
         tileMap.put("tree", new Tile(0,1));
         tileMap.put("water", new Tile(8,5));
         tileMap.put("bridge", new Tile(7,5));
+        tileMap.put("save", new Tile(24, 31));
+        tileMap.put("load", new Tile(30, 30));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

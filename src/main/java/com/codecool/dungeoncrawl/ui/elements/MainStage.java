@@ -1,5 +1,6 @@
 package com.codecool.dungeoncrawl.ui.elements;
 
+import com.codecool.dungeoncrawl.data.actors.Actor;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.BorderPane;
@@ -18,8 +19,7 @@ public class MainStage {
     private Scene setUpScene() {
         BorderPane borderPane = statusPane.build();
         borderPane.setCenter(canvas);
-        Scene scene = new Scene(borderPane);
-        return scene;
+        return new Scene(borderPane);
     }
 
     public Scene getScene() {
@@ -36,5 +36,9 @@ public class MainStage {
 
     public void setDamageValueText(String text) {
         this.statusPane.setPlayerDamageValueLabel(text);
+    }
+
+    public void setMonstersHealthText(Actor[] actors) {
+        this.statusPane.setMonstersHealthLabels(actors);
     }
 }

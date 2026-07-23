@@ -15,9 +15,19 @@ import java.io.InputStream;
 import java.util.Scanner;
 
 public class MapLoader {
+
     public static GameMap loadMap() {
         InputStream is = MapLoader.class.getResourceAsStream("/map.txt");
         Scanner scanner = new Scanner(is);
+        return loadMap(scanner);
+    }
+
+    public static GameMap loadMap(String mapText) {
+        Scanner scanner = new Scanner(mapText);
+        return loadMap(scanner);
+    }
+
+    private static GameMap loadMap(Scanner scanner) {
         int width = scanner.nextInt();
         int height = scanner.nextInt();
 
@@ -80,6 +90,12 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
                             break;
+                        case 'm':
+                            cell.setType(CellType.SAVE);
+                            break;
+                        case 'l':
+                            cell.setType(CellType.LOAD);
+                            break;
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
@@ -92,5 +108,4 @@ public class MapLoader {
         }
         return map;
     }
-
 }

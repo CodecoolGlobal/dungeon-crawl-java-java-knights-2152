@@ -11,6 +11,11 @@ public abstract class Monster extends Actor {
         this.behavior = behavior;
     }
 
+    @Override
+    public String toString() {
+        return "MONSTER";
+    }
+
     public MonsterType getBehavior() {
         return behavior;
     }

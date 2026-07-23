@@ -14,6 +14,8 @@ public abstract class Item implements Drawable {
         this.cell.setItem(this);
     }
 
+
+
     public ItemType getItemType() {
         return itemType;
     }
