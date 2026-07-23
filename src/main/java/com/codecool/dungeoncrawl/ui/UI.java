@@ -57,6 +57,8 @@ public class UI {
                     Tiles.drawTile(context, cell.getActor(), x, y);
                 } else if (cell.getItem() != null) {
                     Tiles.drawTile(context, cell.getItem(), x, y);
+                } else if (cell.getTerrainObject() != null) {
+                    Tiles.drawTile(context, cell.getTerrainObject(), x, y);
                 } else {
                     Tiles.drawTile(context, cell, x, y);
                 }
