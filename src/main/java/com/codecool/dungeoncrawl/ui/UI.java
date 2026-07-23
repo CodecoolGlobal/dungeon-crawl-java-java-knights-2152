@@ -2,18 +2,27 @@ package com.codecool.dungeoncrawl.ui;
 
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.actors.Actor;
+import com.codecool.dungeoncrawl.data.actors.Monster;
+import com.codecool.dungeoncrawl.data.actors.MonsterType;
 import com.codecool.dungeoncrawl.data.actors.Player;
 import com.codecool.dungeoncrawl.logic.GameLogic;
 import com.codecool.dungeoncrawl.ui.elements.MainStage;
 import com.codecool.dungeoncrawl.ui.keyeventhandler.KeyHandler;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class UI {
     private Canvas canvas;
@@ -23,6 +32,8 @@ public class UI {
     private GameLogic logic;
     private Set<KeyHandler> keyHandlers;
     private List<Integer> playerPosition;
+    private Set<Monster> aggressiveMonsterPositions;
+    private Timeline timeline;
 
     public UI(GameLogic logic, Set<KeyHandler> keyHandlers) {
         this.canvas = new Canvas(
@@ -33,6 +44,7 @@ public class UI {
         this.mainStage = new MainStage(canvas);
         this.keyHandlers = keyHandlers;
         this.playerPosition = new ArrayList<>();
+        this.aggressiveMonsterPositions = new HashSet<>();
     }
 
     public void setUpPain(Stage primaryStage) {
@@ -40,15 +52,18 @@ public class UI {
         primaryStage.setScene(scene);
         logic.setup();
         refresh();
+        setMonsterPositionsRefreshTimer();
         scene.setOnKeyPressed(this::onKeyPressed);
     }
 
     private void onKeyPressed(KeyEvent keyEvent) {
         for (KeyHandler keyHandler : keyHandlers) {
-            keyHandler.perform(keyEvent, logic.getMap());
+            if ((logic.getPlayerDamage() > 0 && keyHandler.perform(keyEvent, logic.getMap()))
+                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCode().equals(KeyCode.ENTER))) {
+                logic.checkSaveOrLoad();
+                refresh();
+            }
         }
-        logic.checkSaveOrLoad();
-        refresh();
     }
 
     public void refresh() {
@@ -57,9 +72,11 @@ public class UI {
         for (int x = 0; x < logic.getMapWidth(); x++) {
             for (int y = 0; y < logic.getMapHeight(); y++) {
                 Cell cell = logic.getCell(x, y);
-                if (cell.getActor() != null) {
-                    Tiles.drawTile(context, cell.getActor(), x, y);
-                    if (cell.getActor() instanceof Player) refreshPlayerPosition(x, y);
+                Actor cellActor = cell.getActor();
+                if (cellActor != null) {
+                    Tiles.drawTile(context, cellActor, x, y);
+                    if (cellActor instanceof Player) refreshPlayerPosition(x, y);
+                    if ((cellActor instanceof Monster) && ((Monster) cellActor).getBehavior().equals(MonsterType.AGGRESSIVE)) aggressiveMonsterPositions.add((Monster) cellActor);
                 } else if (cell.getItem() != null) {
                     Tiles.drawTile(context, cell.getItem(), x, y);
                 } else if (cell.getTerrainObject() != null) {
@@ -69,10 +86,40 @@ public class UI {
                 }
             }
         }
-        mainStage.setHealthLabelText(logic.getPlayerHealth());
+        mainStage.setHealthLabelText(logic.getPlayerHealth() > 0 ? Integer.toString(logic.getPlayerHealth()) : "YOU DIED!");
         mainStage.setInventoryListText(logic.getPlayerInventory());
-        mainStage.setDamageValueText(logic.getPlayerDamage());
-        mainStage.setMonstersHealthText(getNeighborActors());
+        mainStage.setDamageValueText(Integer.toString(logic.getPlayerDamage()));
+        mainStage.setMonstersHealthText(getNeighbourActors());
+    }
+
+    private void setMonsterPositionsRefreshTimer() {
+        // 1. Create a KeyFrame that defines the interval and the action
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(500),
+                event -> {
+                    // Másodpercenként kiolvassuk a tárolt monstereket, és elvégezzük rajtuk a move műveletet
+                    updateAggressiveMonsterPositions();
+                    refresh();
+                });
+
+        // 2. Create the Timeline and set it to repeat indefinitely
+        this.timeline = new Timeline(keyFrame);
+        timeline.setCycleCount(Timeline.INDEFINITE);
+
+        // 3. Start the timer
+        timeline.play();
+    }
+
+    private void updateAggressiveMonsterPositions() {
+        for (Monster monster : aggressiveMonsterPositions.stream().toList()) {
+            if (monster.getCell().getActor() == null) {
+                aggressiveMonsterPositions.remove(monster);
+                break;
+            }
+            int randomDx = (int) (Math.random() * 3) - 1; // -1, 0, or 1
+            int randomDy = (int) (Math.random() * 3) - 1; // -1, 0, or 1
+            monster.move(randomDx, randomDy);
+        }
+        if (aggressiveMonsterPositions.isEmpty()) timeline.stop();
     }
 
     private void refreshPlayerPosition(int x, int y) {
@@ -81,14 +128,18 @@ public class UI {
         playerPosition.add(1, y);
     }
 
-    private Actor[] getNeighborActors() {
+    private Actor[] getNeighbourActors() {
         Actor[] result = new Actor[4];
         Cell playerCell = logic.getCell(playerPosition.get(0), playerPosition.get(1));
 
-        if (playerCell.getNeighbor(0, -1).getActor() != null) result[0] = playerCell.getNeighbor(0, -1).getActor(); // Upward neighbour
-        if (playerCell.getNeighbor(0, 1).getActor() != null) result[1] = playerCell.getNeighbor(0, 1).getActor(); // Downward neighbour
-        if (playerCell.getNeighbor(-1, 0).getActor() != null) result[2] = playerCell.getNeighbor(-1, 0).getActor(); // Leftward neighbour
-        if (playerCell.getNeighbor(1, 0).getActor() != null) result[3] = playerCell.getNeighbor(1, 0).getActor(); // Rightward neighbour
+        if (playerCell.getNeighbor(0, -1).getActor() != null)
+            result[0] = playerCell.getNeighbor(0, -1).getActor(); // Upward neighbour
+        if (playerCell.getNeighbor(0, 1).getActor() != null)
+            result[1] = playerCell.getNeighbor(0, 1).getActor(); // Downward neighbour
+        if (playerCell.getNeighbor(-1, 0).getActor() != null)
+            result[2] = playerCell.getNeighbor(-1, 0).getActor(); // Leftward neighbour
+        if (playerCell.getNeighbor(1, 0).getActor() != null)
+            result[3] = playerCell.getNeighbor(1, 0).getActor(); // Rightward neighbour
 
         return result;
     }

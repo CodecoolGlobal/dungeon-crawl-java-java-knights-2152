@@ -10,7 +10,7 @@ public class Web extends Monster {
 
     @Override
     public String toString() {
-        return "TURTLE";
+        return "WEB";
     }
 
     @Override

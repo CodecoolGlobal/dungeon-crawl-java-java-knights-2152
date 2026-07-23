@@ -27,7 +27,7 @@ public class StatusPane {
 
     public StatusPane() {
         ui = new GridPane();
-        healthTextLabel = new Label("Health: ");
+        healthTextLabel = new Label("Player HP: ");
         healthValueLabel = new Label();
 
         inventoryTextLabel = new Label("Inventory: ");

@@ -21,7 +21,12 @@ public class GameMap {
     }
 
     public Cell getCell(int x, int y) {
-        return cells[x][y];
+        Cell result = cells[0][0];
+        try {
+            result = cells[x][y];
+        } catch (IndexOutOfBoundsException ignored) { }
+
+        return result;
     }
 
     public Cell getCurrentCell(){

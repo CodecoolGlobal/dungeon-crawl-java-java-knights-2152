@@ -65,4 +65,8 @@ public class Cell implements Drawable {
     public TerrainObject getTerrainObject() {
         return terrainObject;
     }
+
+    public GameMap getGameMap() {
+        return gameMap;
+    }
 }

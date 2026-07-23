@@ -14,10 +14,6 @@ public class Ghost extends Monster {
     }
 
     @Override
-    public void attack(Cell nextCell) {
-    }
-
-    @Override
     public String getTileName() {
         return "ghost";
     }

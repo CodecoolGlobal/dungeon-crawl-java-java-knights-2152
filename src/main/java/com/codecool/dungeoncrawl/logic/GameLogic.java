@@ -28,14 +28,13 @@ public class GameLogic {
         return map.getCell(x, y);
     }
 
-    public String getPlayerHealth() {
-        return Integer.toString(map.getPlayer().getHealth());
+    public int getPlayerHealth() {
+        return map.getPlayer().getHealth();
     }
 
     public String getPlayerInventory() {
         return map.getPlayer().getItemsName();
     }
-
 
     public GameMap getMap() {
         return map;
@@ -46,17 +45,19 @@ public class GameLogic {
 
         if (currentCell.getType() == CellType.SAVE) {
             databaseManager.save(map);
-        } else if (currentCell.getType() == CellType.LOAD) {
-            GameMap loadedMap = databaseManager.load();
-            if (loadedMap != null) {
-                this.map = loadedMap;
-            }
+        } else if (currentCell.getType() == CellType.LOAD || map.getPlayer().getHealth() <= 0) {
+            loadSafeGame();
         }
-
     }
 
+    public void loadSafeGame() {
+        GameMap loadedMap = databaseManager.load();
+        if (loadedMap != null) {
+            this.map = loadedMap;
+        }
+    }
 
-    public String getPlayerDamage() {
-        return Integer.toString(map.getPlayer().getDamage());
+    public int getPlayerDamage() {
+        return map.getPlayer().getDamage();
     }
 }
