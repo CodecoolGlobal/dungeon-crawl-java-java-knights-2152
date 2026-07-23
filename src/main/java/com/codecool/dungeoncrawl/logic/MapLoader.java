@@ -6,10 +6,7 @@ import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.*;
-import com.codecool.dungeoncrawl.data.items.Armor;
-import com.codecool.dungeoncrawl.data.items.BaseballBat;
-import com.codecool.dungeoncrawl.data.items.HealthPotion;
-import com.codecool.dungeoncrawl.data.items.Sword;
+import com.codecool.dungeoncrawl.data.items.*;
 
 import java.io.InputStream;
 import java.util.Scanner;
@@ -49,15 +46,26 @@ public class MapLoader {
                         case 'f':
                             cell.setType(CellType.WALL);
                             new TerrainObject(cell, TerrainType.TREE);
-
+                            break;
+                        case 'd':
+                            cell.setType(CellType.WALL);
+                            new TerrainObject(cell, TerrainType.DIFFTREE);
+                            break;
+                        case 'o':
+                            cell.setType(CellType.DOOR); // ternary operatorral megcsinalni, ha nincs key az inventoryba akk wall, ha van akk floor
+                            new TerrainObject(cell, TerrainType.DOOR);
                             break;
                         case 'v':
-                            cell.setType(CellType.FLOOR);
+                            cell.setType(CellType.WALL);
                             new TerrainObject(cell, TerrainType.WATER);
                             break;
                         case '=':
                             cell.setType(CellType.FLOOR);
                             new TerrainObject(cell, TerrainType.BRIDGE);
+                            break;
+                        case 'r':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.ROAD);
                             break;
                         case '.':
                             cell.setType(CellType.FLOOR);
@@ -68,7 +76,7 @@ public class MapLoader {
                             break;
                         case 't':
                             cell.setType(CellType.FLOOR);
-                            new Turtle(cell, MonsterType.PEACEFUL, 3, 3);
+                            new Web(cell, MonsterType.PEACEFUL, 6, 0);
                             break;
                         case 'g':
                             cell.setType(CellType.FLOOR);
@@ -89,6 +97,10 @@ public class MapLoader {
                         case 'h':
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
+                            break;
+                        case 'k':
+                            cell.setType(CellType.FLOOR);
+                            new Key(cell);
                             break;
                         case 'm':
                             cell.setType(CellType.SAVE);

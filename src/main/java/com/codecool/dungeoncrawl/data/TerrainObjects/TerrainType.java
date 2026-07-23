@@ -4,7 +4,10 @@ public enum TerrainType {
 
     TREE("tree"),
     WATER("water"),
-    BRIDGE("bridge");
+    BRIDGE("bridge"),
+    ROAD("road"),
+    DIFFTREE("diffTree"),
+    DOOR("door");
 
     private final String tileName;
 

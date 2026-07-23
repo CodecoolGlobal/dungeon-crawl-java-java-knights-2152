@@ -116,18 +116,35 @@ public class GameDatabaseManager {
     private static char cellToChar(Cell cell) {
         if (cell.getActor() instanceof Skeleton) {
             return 's';
-        } else if (cell.getActor() instanceof Turtle) {
+        } else if (cell.getActor() instanceof Web) {
             return 't';
         } else if (cell.getActor() instanceof Ghost) {
             return 'g';
         } else if (cell.getItem() instanceof Sword) {
             return 'w';
+        } else if (cell.getItem() instanceof Key) {
+            return 'k';
         } else if (cell.getItem() instanceof Armor) {
             return 'a';
         } else if (cell.getItem() instanceof BaseballBat) {
             return 'b';
         } else if (cell.getItem() instanceof HealthPotion) {
             return 'h';
+        } else if (cell.getTerrainObject() != null) {
+            switch (cell.getTerrainObject().getTileName()) {
+                case "tree":
+                    return 'f';
+                case "diffTree":
+                    return 'd';
+                case "door":
+                    return 'o';
+                case "water":
+                    return 'v';
+                case "bridge":
+                    return '=';
+                case "road":
+                    return 'r';
+            }
         }
 
         switch (cell.getType()) {
@@ -156,6 +173,9 @@ public class GameDatabaseManager {
                 break;
             case "Baseball bat":
                 item = new BaseballBat(temporaryCell);
+                break;
+            case "Key":
+                item = new Key(temporaryCell);
                 break;
             case "Health potion":
                 item = new HealthPotion(temporaryCell);

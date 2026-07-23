@@ -1,6 +1,8 @@
 package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.CellType;
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
 import com.codecool.dungeoncrawl.data.items.*;
 
 import java.util.ArrayList;
@@ -51,6 +53,11 @@ public class Player extends Actor {
 
         if (cell.getNeighbor(dx, dy).getActor() instanceof Monster) {
             attack(nextCell);
+        }
+
+        if (cell.getNeighbor(dx, dy).getTileName().equals("door")
+                && this.inventory.stream().anyMatch(item -> item.getTileName().equals("key"))) {
+            nextCell.setType(CellType.FLOOR);
         }
 
         if (isNeighborCellInvalid(dx, dy)) {
