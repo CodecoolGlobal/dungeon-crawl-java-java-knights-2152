@@ -10,6 +10,7 @@ public class GameLogic {
 
     public GameLogic() {
         this.map = MapLoader.loadMap();
+        databaseManager.createTableIfNotExists();
     }
 
     public double getMapWidth() {
