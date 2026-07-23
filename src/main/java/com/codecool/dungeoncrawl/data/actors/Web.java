@@ -2,9 +2,9 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Turtle extends Monster {
+public class Web extends Monster {
 
-    public Turtle(Cell cell, MonsterType behavior, int health, int damage) {
+    public Web(Cell cell, MonsterType behavior, int health, int damage) {
         super(cell, behavior, health, damage);
     }
 
@@ -14,6 +14,6 @@ public class Turtle extends Monster {
 
     @Override
     public String getTileName() {
-        return "turtle";
+        return "web";
     }
 }
