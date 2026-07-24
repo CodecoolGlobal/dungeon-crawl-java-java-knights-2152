@@ -45,22 +45,25 @@ public class StatusPane {
         ui.setPadding(new Insets(RIGHT_PANEL_PADDING));
 
         ColumnConstraints labelColumn = new ColumnConstraints();
-        labelColumn.setMinWidth(70);
-        labelColumn.setPrefWidth(70);
+        labelColumn.setMinWidth(90);
+        labelColumn.setPrefWidth(90);
 
         ColumnConstraints valueColumn = new ColumnConstraints();
         valueColumn.setHgrow(Priority.ALWAYS);
 
         ui.getColumnConstraints().addAll(labelColumn, valueColumn);
 
+        ui.setVgap(10);
+
         ui.add(healthTextLabel, 0, 0);
         ui.add(healthValueLabel, 1, 0);
 
-        ui.add(inventoryTextLabel, 0, 1);
-        ui.add(inventoryListLabel, 1, 1);
+        ui.add(playerDamageTextLabel, 0, 1);
+        ui.add(playerDamageValueLabel, 1, 1);
 
-        ui.add(playerDamageTextLabel, 0, 2);
-        ui.add(playerDamageValueLabel, 1, 2);
+        ui.add(inventoryTextLabel, 0, 2);
+        ui.add(inventoryListLabel, 1, 2);
+
 
         displayMonstersHealthLabels();
 
@@ -104,9 +107,9 @@ public class StatusPane {
     private void displayMonstersHealthLabels() {
         monstersHealthTextLabel = new Label("Monsters HP: ");
         monstersHealthTextLabel.setWrapText(true);
-        ui.add(monstersHealthTextLabel, 0, 4);
+        ui.add(monstersHealthTextLabel, 0, 3);
 
         monstersHealthValuesLabel = new Label();
-        ui.add(monstersHealthValuesLabel, 1, 4);
+        ui.add(monstersHealthValuesLabel, 1, 3);
     }
 }
