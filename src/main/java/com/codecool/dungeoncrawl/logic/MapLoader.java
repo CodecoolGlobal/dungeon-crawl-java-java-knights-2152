@@ -13,8 +13,8 @@ import java.util.Scanner;
 
 public class MapLoader {
 
-    public static GameMap loadMap() {
-        InputStream is = MapLoader.class.getResourceAsStream("/map.txt");
+    public static GameMap loadMap(int stage) {
+        InputStream is = MapLoader.class.getResourceAsStream("/map" + stage + ".txt");
         Scanner scanner = new Scanner(is);
         return loadMap(scanner);
     }
@@ -72,15 +72,15 @@ public class MapLoader {
                             break;
                         case 's':
                             cell.setType(CellType.FLOOR);
-                            new Skeleton(cell, MonsterType.DEFENSIVE, 10, 8);
+                            new Skeleton(cell, NpcType.DEFENSIVE, 10, 8);
                             break;
                         case 't':
                             cell.setType(CellType.FLOOR);
-                            new Web(cell, MonsterType.PEACEFUL, 6, 0);
+                            new Web(cell, NpcType.PEACEFUL, 6, 0);
                             break;
                         case 'g':
                             cell.setType(CellType.FLOOR);
-                            new Ghost(cell, MonsterType.AGGRESSIVE, 42, 5);
+                            new Ghost(cell, NpcType.AGGRESSIVE, 42, 5);
                             break;
                         case 'b':
                             cell.setType(CellType.FLOOR);

@@ -62,7 +62,7 @@ public class Player extends Actor {
 
     @Override
     public void attack(Cell nextCell) {
-        Actor attackedTarget = nextCell.getActor() instanceof Monster ? nextCell.getActor() : null;
+        Actor attackedTarget = nextCell.getActor() instanceof Npc ? nextCell.getActor() : null;
 
         if (attackedTarget != null) {
             calculateAbilities();

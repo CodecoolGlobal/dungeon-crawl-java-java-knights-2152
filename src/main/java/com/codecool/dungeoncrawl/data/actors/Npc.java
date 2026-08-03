@@ -2,11 +2,11 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public abstract class Monster extends Actor {
+public abstract class Npc extends Actor {
 
-    private final MonsterType behavior;
+    private final NpcType behavior;
 
-    public Monster(Cell cell, MonsterType behavior, int health, int damage) {
+    public Npc(Cell cell, NpcType behavior, int health, int damage) {
         super(cell, health, damage);
         this.behavior = behavior;
     }
@@ -16,7 +16,7 @@ public abstract class Monster extends Actor {
         return "MONSTER";
     }
 
-    public MonsterType getBehavior() {
+    public NpcType getBehavior() {
         return behavior;
     }
 

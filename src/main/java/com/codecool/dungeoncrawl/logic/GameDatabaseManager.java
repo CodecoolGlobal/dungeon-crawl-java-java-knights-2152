@@ -193,7 +193,7 @@ public class GameDatabaseManager {
         GameDatabaseManager manager = new GameDatabaseManager();
         manager.createTableIfNotExists();
 
-        // 1. Betöltjük az igazi map.txt-t
+        // 1. Betöltjük az igazi map1.txt-t
         GameMap originalMap = MapLoader.loadMap();
         Player originalPlayer = originalMap.getPlayer();
 
