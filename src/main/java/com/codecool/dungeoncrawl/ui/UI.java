@@ -2,8 +2,8 @@ package com.codecool.dungeoncrawl.ui;
 
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.actors.Actor;
-import com.codecool.dungeoncrawl.data.actors.Monster;
-import com.codecool.dungeoncrawl.data.actors.MonsterType;
+import com.codecool.dungeoncrawl.data.actors.Npc;
+import com.codecool.dungeoncrawl.data.actors.NpcType;
 import com.codecool.dungeoncrawl.data.actors.Player;
 import com.codecool.dungeoncrawl.logic.GameLogic;
 import com.codecool.dungeoncrawl.ui.elements.MainStage;
@@ -32,7 +32,7 @@ public class UI {
     private GameLogic logic;
     private Set<KeyHandler> keyHandlers;
     private List<Integer> playerPosition;
-    private Set<Monster> aggressiveMonsterPositions;
+    private Set<Npc> aggressiveNpcPositions;
     private Timeline timeline;
 
     public UI(GameLogic logic, Set<KeyHandler> keyHandlers) {
@@ -44,7 +44,7 @@ public class UI {
         this.mainStage = new MainStage(canvas);
         this.keyHandlers = keyHandlers;
         this.playerPosition = new ArrayList<>();
-        this.aggressiveMonsterPositions = new HashSet<>();
+        this.aggressiveNpcPositions = new HashSet<>();
     }
 
     public void setUpPain(Stage primaryStage) {
@@ -59,7 +59,7 @@ public class UI {
     private void onKeyPressed(KeyEvent keyEvent) {
         for (KeyHandler keyHandler : keyHandlers) {
             if ((logic.getPlayerDamage() > 0 && keyHandler.perform(keyEvent, logic.getMap()))
-                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCode().equals(KeyCode.ENTER))) {
+                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCodes().equals(KeyCode.ENTER))) {
                 logic.checkSaveOrLoad();
                 refresh();
             }
@@ -76,7 +76,7 @@ public class UI {
                 if (cellActor != null) {
                     Tiles.drawTile(context, cellActor, x, y);
                     if (cellActor instanceof Player) refreshPlayerPosition(x, y);
-                    if ((cellActor instanceof Monster) && ((Monster) cellActor).getBehavior().equals(MonsterType.AGGRESSIVE)) aggressiveMonsterPositions.add((Monster) cellActor);
+                    if ((cellActor instanceof Npc) && ((Npc) cellActor).getBehavior().equals(NpcType.AGGRESSIVE)) aggressiveNpcPositions.add((Npc) cellActor);
                 } else if (cell.getItem() != null) {
                     Tiles.drawTile(context, cell.getItem(), x, y);
                 } else if (cell.getTerrainObject() != null) {
@@ -110,16 +110,16 @@ public class UI {
     }
 
     private void updateAggressiveMonsterPositions() {
-        for (Monster monster : aggressiveMonsterPositions.stream().toList()) {
-            if (monster.getCell().getActor() == null) {
-                aggressiveMonsterPositions.remove(monster);
+        for (Npc npc : aggressiveNpcPositions.stream().toList()) {
+            if (npc.getCell().getActor() == null) {
+                aggressiveNpcPositions.remove(npc);
                 break;
             }
             int randomDx = (int) (Math.random() * 3) - 1; // -1, 0, or 1
             int randomDy = (int) (Math.random() * 3) - 1; // -1, 0, or 1
-            monster.move(randomDx, randomDy);
+            npc.move(randomDx, randomDy);
         }
-        if (aggressiveMonsterPositions.isEmpty()) timeline.stop();
+        if (aggressiveNpcPositions.isEmpty()) timeline.stop();
     }
 
     private void refreshPlayerPosition(int x, int y) {

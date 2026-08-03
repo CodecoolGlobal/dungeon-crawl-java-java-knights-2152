@@ -2,9 +2,9 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Web extends Monster {
+public class Web extends Npc {
 
-    public Web(Cell cell, MonsterType behavior, int health, int damage) {
+    public Web(Cell cell, NpcType behavior, int health, int damage) {
         super(cell, behavior, health, damage);
     }
 

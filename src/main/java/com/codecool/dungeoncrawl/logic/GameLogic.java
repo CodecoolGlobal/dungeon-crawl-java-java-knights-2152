@@ -9,7 +9,7 @@ public class GameLogic {
     private final GameDatabaseManager databaseManager = new GameDatabaseManager();
 
     public GameLogic() {
-        this.map = MapLoader.loadMap();
+        this.map = MapLoader.loadMap(1);
         databaseManager.createTableIfNotExists();
     }
 

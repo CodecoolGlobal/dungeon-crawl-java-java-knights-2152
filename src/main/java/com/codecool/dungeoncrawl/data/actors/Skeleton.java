@@ -2,9 +2,9 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Skeleton extends Monster {
+public class Skeleton extends Npc {
 
-    public Skeleton(Cell cell, MonsterType behavior, int health, int damage) {
+    public Skeleton(Cell cell, NpcType behavior, int health, int damage) {
         super(cell, behavior, health, damage);
     }
 

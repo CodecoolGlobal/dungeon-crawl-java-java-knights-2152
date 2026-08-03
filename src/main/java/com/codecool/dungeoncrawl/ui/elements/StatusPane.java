@@ -1,7 +1,7 @@
 package com.codecool.dungeoncrawl.ui.elements;
 
 import com.codecool.dungeoncrawl.data.actors.Actor;
-import com.codecool.dungeoncrawl.data.actors.Monster;
+import com.codecool.dungeoncrawl.data.actors.Npc;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
@@ -87,7 +87,7 @@ public class StatusPane {
     public void setMonstersHealthLabels(Actor[] actors) {
         hideMonstersHealthLabels();
 
-        if (Arrays.stream(actors).anyMatch(actor -> actor instanceof Monster)) {
+        if (Arrays.stream(actors).anyMatch(actor -> actor instanceof Npc)) {
             StringBuilder text = new StringBuilder();
             for (int i = 0; i < actors.length; i++) {
                 if (actors[i] != null) text.append(actors[i].toString()).append(" ").append(DIRECTIONS[i]).append(actors[i].getHealth()).append("\n");
