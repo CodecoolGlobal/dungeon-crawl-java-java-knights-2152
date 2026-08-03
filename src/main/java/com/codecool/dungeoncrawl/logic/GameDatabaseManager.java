@@ -144,6 +144,14 @@ public class GameDatabaseManager {
                     return '=';
                 case "road":
                     return 'r';
+                case "^":
+                    return '^';
+                case "ˇ":
+                    return 'ˇ';
+                case "<":
+                    return '<';
+                case ">":
+                    return '>';
             }
         }
 

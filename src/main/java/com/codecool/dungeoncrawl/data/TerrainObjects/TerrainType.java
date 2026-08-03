@@ -7,7 +7,11 @@ public enum TerrainType {
     BRIDGE("bridge"),
     ROAD("road"),
     DIFFTREE("diffTree"),
-    DOOR("door");
+    DOOR("door"),
+    UP("^"),
+    DOWN("ˇ"),
+    LEFT("<"),
+    RIGHT(">");
 
     private final String tileName;
 

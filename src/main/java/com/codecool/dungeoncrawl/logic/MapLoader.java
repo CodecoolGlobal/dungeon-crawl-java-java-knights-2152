@@ -112,6 +112,22 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
                             break;
+                        case '^':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.UP);
+                            break;
+                        case 'ˇ':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.DOWN);
+                            break;
+                        case '<':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.LEFT);
+                            break;
+                        case '>':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.RIGHT);
+                            break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");
                     }
