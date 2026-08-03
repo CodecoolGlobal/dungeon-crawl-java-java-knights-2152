@@ -1,6 +1,7 @@
 package com.codecool.dungeoncrawl.ui;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
 import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.NpcType;
@@ -59,7 +60,7 @@ public class UI {
     private void onKeyPressed(KeyEvent keyEvent) {
         for (KeyHandler keyHandler : keyHandlers) {
             if ((logic.getPlayerDamage() > 0 && keyHandler.perform(keyEvent, logic.getMap()))
-                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCodes().equals(KeyCode.ENTER))) {
+                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCodes().equals(KeyCode.ENTER))) { // ENTER to be replaced with grenade trigger key
                 logic.checkSaveOrLoad();
                 refresh();
             }
@@ -90,6 +91,11 @@ public class UI {
         mainStage.setInventoryListText(logic.getPlayerInventory());
         mainStage.setDamageValueText(Integer.toString(logic.getPlayerDamage()));
         mainStage.setMonstersHealthText(getNeighbourActors());
+
+        Cell playerCell = logic.getCell(playerPosition.get(0), playerPosition.get(1));
+        if (playerCell.getTerrainObject() instanceof Arrow) {
+            logic.setCurrentLevel(logic.getCurrentLevel() + ((Arrow) playerCell.getTerrainObject()).getDirection());
+        }
     }
 
     private void setMonsterPositionsRefreshTimer() {

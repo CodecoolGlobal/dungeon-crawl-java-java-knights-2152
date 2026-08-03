@@ -2,6 +2,8 @@ package com.codecool.dungeoncrawl.data;
 
 import com.codecool.dungeoncrawl.data.actors.Player;
 
+import java.util.Set;
+
 public class GameMap {
     private int width;
     private int height;
@@ -29,12 +31,8 @@ public class GameMap {
         return result;
     }
 
-    public Cell getCurrentCell(){
-        return getPlayer().getCell();
-    }
-
-    public Cell getNeighborCell(int dx, int dy) {
-        return getPlayer().getCell().getNeighbor(dx, dy);
+    public Set<String> getArrows() {
+        return Set.of("ˇ", "^", ">", "<");
     }
 
     public void setPlayer(Player player) {

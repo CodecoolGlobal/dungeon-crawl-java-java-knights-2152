@@ -45,9 +45,9 @@ public class Tiles {
         tileMap.put("door", new Tile(3,9));
         tileMap.put("key", new Tile(16,23));
         tileMap.put("^", new Tile(28,20));
-        tileMap.put("ˇ", new Tile(29,20));
-        tileMap.put("<", new Tile(30,20));
-        tileMap.put(">", new Tile(31,20));
+        tileMap.put("ˇ", new Tile(30,20));
+        tileMap.put("<", new Tile(31,20));
+        tileMap.put(">", new Tile(29,20));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

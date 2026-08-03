@@ -3,13 +3,15 @@ package com.codecool.dungeoncrawl.logic;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
+import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
 
 public class GameLogic {
     private GameMap map;
     private final GameDatabaseManager databaseManager = new GameDatabaseManager();
+    private int currentLevel;
 
     public GameLogic() {
-        this.map = MapLoader.loadMap(1);
+        setCurrentLevel(1);
         databaseManager.createTableIfNotExists();
     }
 
@@ -40,9 +42,8 @@ public class GameLogic {
         return map;
     }
 
-    public void checkSaveOrLoad(){
+    public void checkSaveOrLoad() {
         Cell currentCell = map.getPlayer().getCell();
-
         if (currentCell.getType() == CellType.SAVE) {
             databaseManager.save(map);
         } else if (currentCell.getType() == CellType.LOAD || map.getPlayer().getHealth() <= 0) {
@@ -59,5 +60,18 @@ public class GameLogic {
 
     public int getPlayerDamage() {
         return map.getPlayer().getDamage();
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(int level) {
+        try {
+            this.map = MapLoader.loadMap(level);
+            this.currentLevel = level;
+        } catch (RuntimeException ignored) {
+
+        }
     }
 }
