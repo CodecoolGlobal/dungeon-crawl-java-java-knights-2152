@@ -122,6 +122,10 @@ public class GameDatabaseManager {
             return 'g';
         } else if (cell.getActor() instanceof FinalBoss) {
             return 'z';
+        }else if (cell.getActor() instanceof Dobby) {
+            return 'y';
+        }else if (cell.getActor() instanceof Villager) {
+            return 'i';
         }else if (cell.getItem() instanceof Sword) {
             return 'w';
         } else if (cell.getItem() instanceof Key) {
