@@ -21,4 +21,8 @@ public class Web extends Npc {
     public String getTileName() {
         return "web";
     }
+
+    public String talk() {
+        return "Welcome traveler!";
+    }
 }

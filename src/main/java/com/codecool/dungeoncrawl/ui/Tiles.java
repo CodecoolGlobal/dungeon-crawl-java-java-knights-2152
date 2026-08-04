@@ -48,6 +48,7 @@ public class Tiles {
         tileMap.put("ˇ", new Tile(30,20));
         tileMap.put("<", new Tile(31,20));
         tileMap.put(">", new Tile(29,20));
+        tileMap.put("villager", new Tile(24, 0));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

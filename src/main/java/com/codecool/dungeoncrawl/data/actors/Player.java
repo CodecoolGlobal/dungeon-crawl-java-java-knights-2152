@@ -64,6 +64,10 @@ public class Player extends Actor {
     public void attack(Cell nextCell) {
         Actor attackedTarget = nextCell.getActor() instanceof Npc ? nextCell.getActor() : null;
 
+        if (attackedTarget instanceof Villager) {
+            return;
+        }
+
         if (attackedTarget != null) {
             calculateAbilities();
 
