@@ -86,6 +86,9 @@ public class MapLoader {
                         case 'i':
                             cell.setType(CellType.FLOOR);
                             new Villager(cell, NpcType.COMMUNICATIVE, 1000, 0);
+                        case 'y':
+                            cell.setType(CellType.FLOOR);
+                            new Dobby(cell, NpcType.FRIENDLY, 100, 12);
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
