@@ -90,6 +90,10 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
                             break;
+                        case 'x':
+                            cell.setType(CellType.FLOOR);
+                            new Bomb(cell);
+                            break;
                         case 'w':
                             cell.setType(CellType.FLOOR);
                             new Sword(cell);
@@ -115,6 +119,10 @@ public class MapLoader {
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
+                            break;
+                        case 'z':
+                            cell.setType(CellType.FLOOR);
+                            new FinalBoss(cell, NpcType.AGGRESSIVE, 100, 15);
                             break;
                         case '^':
                             cell.setType(CellType.SAVE);
