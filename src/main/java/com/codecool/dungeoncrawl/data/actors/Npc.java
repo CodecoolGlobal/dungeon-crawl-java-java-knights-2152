@@ -13,7 +13,7 @@ public abstract class Npc extends Actor {
 
     @Override
     public String toString() {
-        return "MONSTER";
+        return "NPC";
     }
 
     public NpcType getBehavior() {

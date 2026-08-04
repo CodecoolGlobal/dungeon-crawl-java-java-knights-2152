@@ -82,6 +82,9 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new Ghost(cell, NpcType.AGGRESSIVE, 42, 5);
                             break;
+                        case 'i':
+                            cell.setType(CellType.FLOOR);
+                            new Villager(cell, NpcType.COMMUNICATIVE, 1000, 0);
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
