@@ -1,5 +1,6 @@
 package com.codecool.dungeoncrawl.logic;
 
+import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
 import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
 import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainType;
 import com.codecool.dungeoncrawl.data.Cell;
@@ -114,6 +115,22 @@ public class MapLoader {
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
+                            break;
+                        case '^':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.UP, -1);
+                            break;
+                        case 'ˇ':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.DOWN, 1);
+                            break;
+                        case '<':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.LEFT, -1);
+                            break;
+                        case '>':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.RIGHT, 1);
                             break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");

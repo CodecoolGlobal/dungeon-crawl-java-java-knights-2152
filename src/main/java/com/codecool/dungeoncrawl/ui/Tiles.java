@@ -44,6 +44,10 @@ public class Tiles {
         tileMap.put("diffTree", new Tile(4,1));
         tileMap.put("door", new Tile(3,9));
         tileMap.put("key", new Tile(16,23));
+        tileMap.put("^", new Tile(28,20));
+        tileMap.put("ˇ", new Tile(30,20));
+        tileMap.put("<", new Tile(31,20));
+        tileMap.put(">", new Tile(29,20));
         tileMap.put("villager", new Tile(24, 0));
     }
 
