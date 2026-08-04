@@ -1,13 +1,16 @@
 package com.codecool.dungeoncrawl.data;
 
+import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.Player;
 
+import java.util.HashSet;
 import java.util.Set;
 
 public class GameMap {
     private int width;
     private int height;
     private Cell[][] cells;
+    public Set<Npc> aggressiveNpcPositions;
 
     private Player player;
 
@@ -20,6 +23,7 @@ public class GameMap {
                 cells[x][y] = new Cell(this, x, y, defaultCellType);
             }
         }
+        this.aggressiveNpcPositions = new HashSet<>();
     }
 
     public Cell getCell(int x, int y) {
@@ -29,10 +33,6 @@ public class GameMap {
         } catch (IndexOutOfBoundsException ignored) { }
 
         return result;
-    }
-
-    public Set<String> getArrows() {
-        return Set.of("ˇ", "^", ">", "<");
     }
 
     public void setPlayer(Player player) {
@@ -49,6 +49,18 @@ public class GameMap {
 
     public int getHeight() {
         return height;
+    }
+
+    public void updateAggressiveMonsterPositions() {
+        for (Npc npc : aggressiveNpcPositions.stream().toList()) {
+            if (npc.getCell().getActor() == null) {
+                aggressiveNpcPositions.remove(npc);
+                break;
+            }
+            int randomDx = (int) (Math.random() * 3) - 1; // -1, 0, or 1
+            int randomDy = (int) (Math.random() * 3) - 1; // -1, 0, or 1
+            npc.move(randomDx, randomDy);
+        }
     }
 
 }

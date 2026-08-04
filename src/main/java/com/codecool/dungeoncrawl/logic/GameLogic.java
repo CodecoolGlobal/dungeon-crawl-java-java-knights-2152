@@ -3,16 +3,21 @@ package com.codecool.dungeoncrawl.logic;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
-import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
+import com.codecool.dungeoncrawl.data.actors.Actor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameLogic {
     private GameMap map;
     private final GameDatabaseManager databaseManager = new GameDatabaseManager();
     private int currentLevel;
+    private List<Integer> playerPosition;
 
     public GameLogic() {
         setCurrentLevel(1);
         databaseManager.createTableIfNotExists();
+        this.playerPosition = new ArrayList<>();
     }
 
     public double getMapWidth() {
@@ -73,5 +78,31 @@ public class GameLogic {
         } catch (RuntimeException ignored) {
 
         }
+    }
+
+    public void refreshPlayerPosition(int x, int y) {
+        playerPosition.clear();
+        playerPosition.add(0, x);
+        playerPosition.add(1, y);
+    }
+
+    public List<Integer> getPlayerPosition() {
+        return this.playerPosition;
+    }
+
+    public Actor[] getNeighbourActors() {
+        Actor[] result = new Actor[4];
+        Cell playerCell = map.getCell(playerPosition.get(0), playerPosition.get(1));
+
+        if (playerCell.getNeighbor(0, -1).getActor() != null)
+            result[0] = playerCell.getNeighbor(0, -1).getActor(); // Upward neighbour
+        if (playerCell.getNeighbor(0, 1).getActor() != null)
+            result[1] = playerCell.getNeighbor(0, 1).getActor(); // Downward neighbour
+        if (playerCell.getNeighbor(-1, 0).getActor() != null)
+            result[2] = playerCell.getNeighbor(-1, 0).getActor(); // Leftward neighbour
+        if (playerCell.getNeighbor(1, 0).getActor() != null)
+            result[3] = playerCell.getNeighbor(1, 0).getActor(); // Rightward neighbour
+
+        return result;
     }
 }
