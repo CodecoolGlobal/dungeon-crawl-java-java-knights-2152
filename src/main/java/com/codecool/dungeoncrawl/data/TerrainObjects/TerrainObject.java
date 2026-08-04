@@ -15,19 +15,9 @@ public class TerrainObject implements Drawable {
         cell.setTerrainObject(this);
     }
 
-
-    /*public TerrainType getType() {
+    public TerrainType getType() {
         return type;
     }
-
-    public int getX() {
-        return cell.getX();
-    }
-
-
-    public int getY() {
-        return cell.getY();
-    }*/
 
     public Cell getCell() {
         return cell;

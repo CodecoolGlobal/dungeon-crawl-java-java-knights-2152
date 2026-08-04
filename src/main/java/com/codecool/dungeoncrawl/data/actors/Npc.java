@@ -13,7 +13,7 @@ public abstract class Npc extends Actor {
 
     @Override
     public String toString() {
-        return "MONSTER";
+        return "NPC";
     }
 
     public NpcType getBehavior() {
@@ -29,10 +29,10 @@ public abstract class Npc extends Actor {
             int playerNewHealth = attackedTarget.getHealth() - getDamage();
             attackedTarget.setHealth(playerNewHealth);
 
-            // Monster is megsebződik a Player damage számának 80%-val
+            // Monster is megsebződik a Player damage számának 50%-val
             if (nextCell.getActor() instanceof Player) {
                 if (playerNewHealth > 0) {
-                    setHealth((int) (getHealth() - ((nextCell.getActor()).getDamage() * 0.2)));
+                    setHealth((int) (getHealth() - ((nextCell.getActor()).getDamage() * 0.5)));
                 }
             }
         }

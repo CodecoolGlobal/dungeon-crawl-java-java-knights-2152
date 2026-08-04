@@ -1,5 +1,6 @@
 package com.codecool.dungeoncrawl.logic;
 
+import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
 import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
 import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainType;
 import com.codecool.dungeoncrawl.data.Cell;
@@ -82,6 +83,9 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new Ghost(cell, NpcType.AGGRESSIVE, 42, 5);
                             break;
+                        case 'i':
+                            cell.setType(CellType.FLOOR);
+                            new Villager(cell, NpcType.COMMUNICATIVE, 1000, 0);
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
@@ -113,20 +117,20 @@ public class MapLoader {
                             map.setPlayer(new Player(cell));
                             break;
                         case '^':
-                            cell.setType(CellType.FLOOR);
-                            new TerrainObject(cell, TerrainType.UP);
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.UP, -1);
                             break;
                         case 'ˇ':
-                            cell.setType(CellType.FLOOR);
-                            new TerrainObject(cell, TerrainType.DOWN);
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.DOWN, 1);
                             break;
                         case '<':
-                            cell.setType(CellType.FLOOR);
-                            new TerrainObject(cell, TerrainType.LEFT);
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.LEFT, -1);
                             break;
                         case '>':
-                            cell.setType(CellType.FLOOR);
-                            new TerrainObject(cell, TerrainType.RIGHT);
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.RIGHT, 1);
                             break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");
