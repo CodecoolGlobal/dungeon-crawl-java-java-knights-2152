@@ -5,19 +5,20 @@ import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.Actor;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GameLogic {
     private GameMap map;
     private final GameDatabaseManager databaseManager = new GameDatabaseManager();
     private int currentLevel;
-    private List<Integer> playerPosition;
+    private Map<String, Integer> playerPosition;
 
     public GameLogic() {
         setCurrentLevel(1);
         databaseManager.createTableIfNotExists();
-        this.playerPosition = new ArrayList<>();
+        this.playerPosition = new HashMap<>();
     }
 
     public double getMapWidth() {
@@ -80,20 +81,20 @@ public class GameLogic {
         }
     }
 
-    public void refreshPlayerPosition(int x, int y) {
-        playerPosition.clear();
-        playerPosition.add(0, x);
-        playerPosition.add(1, y);
+    public void setPlayerPosition(int x, int y) {
+        playerPosition.put("X", x);
+        playerPosition.put("Y", y);
     }
 
-    public List<Integer> getPlayerPosition() {
+    public Map<String, Integer> getPlayerPosition() {
         return this.playerPosition;
     }
 
     public Actor[] getNeighbourActors() {
         Actor[] result = new Actor[4];
-        Cell playerCell = map.getCell(playerPosition.get(0), playerPosition.get(1));
+        Cell playerCell = map.getCell(playerPosition.get("X"), playerPosition.get("Y"));
 
+        try {
         if (playerCell.getNeighbor(0, -1).getActor() != null)
             result[0] = playerCell.getNeighbor(0, -1).getActor(); // Upward neighbour
         if (playerCell.getNeighbor(0, 1).getActor() != null)
@@ -102,6 +103,7 @@ public class GameLogic {
             result[2] = playerCell.getNeighbor(-1, 0).getActor(); // Leftward neighbour
         if (playerCell.getNeighbor(1, 0).getActor() != null)
             result[3] = playerCell.getNeighbor(1, 0).getActor(); // Rightward neighbour
+        } catch (NullPointerException ignored) { }
 
         return result;
     }
