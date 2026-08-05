@@ -1,5 +1,6 @@
 package com.codecool.dungeoncrawl.data;
 
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
 import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.items.Item;
 
@@ -7,6 +8,7 @@ public class Cell implements Drawable {
     private CellType type;
     private Actor actor;
     private Item item;
+    private TerrainObject terrainObject;
     private GameMap gameMap;
     private int x, y;
 
@@ -54,5 +56,17 @@ public class Cell implements Drawable {
 
     public int getY() {
         return y;
+    }
+
+    public void setTerrainObject(TerrainObject terrainObject) {
+        this.terrainObject = terrainObject;
+    }
+
+    public TerrainObject getTerrainObject() {
+        return terrainObject;
+    }
+
+    public GameMap getGameMap() {
+        return gameMap;
     }
 }

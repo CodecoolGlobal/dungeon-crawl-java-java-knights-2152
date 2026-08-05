@@ -5,7 +5,8 @@ public enum CellType {
     FLOOR("floor"),
     WALL("wall"),
     SAVE("save"),
-    LOAD("load");
+    LOAD("load"),
+    DOOR("door");
 
     private final String tileName;
 

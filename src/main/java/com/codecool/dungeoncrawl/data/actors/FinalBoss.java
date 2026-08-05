@@ -2,18 +2,19 @@ package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
 
-public class Turtle extends Monster {
+public class FinalBoss extends Npc {
 
-    public Turtle(Cell cell, MonsterType behavior, int health, int damage) {
+    public FinalBoss(Cell cell, NpcType behavior, int health, int damage) {
         super(cell, behavior, health, damage);
     }
 
     @Override
-    public void attack(Cell nextCell) {
+    public String toString() {
+        return "FINALBOSS";
     }
 
     @Override
     public String getTileName() {
-        return "turtle";
+        return "finalBoss";
     }
 }

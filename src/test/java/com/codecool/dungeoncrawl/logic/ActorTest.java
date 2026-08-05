@@ -1,8 +1,8 @@
-/*
 package com.codecool.dungeoncrawl.logic;
 
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
+import com.codecool.dungeoncrawl.data.actors.NpcType;
 import com.codecool.dungeoncrawl.data.actors.Player;
 import com.codecool.dungeoncrawl.data.actors.Skeleton;
 import org.junit.jupiter.api.Test;
@@ -45,7 +45,7 @@ class ActorTest {
     @Test
     void cannotMoveIntoAnotherActor() {
         Player player = new Player(gameMap.getCell(1, 1));
-        Skeleton skeleton = new Skeleton(gameMap.getCell(2, 1));
+        Skeleton skeleton = new Skeleton(gameMap.getCell(2, 1), NpcType.PEACEFUL,  10, 5);
         player.move(1, 0);
 
         assertEquals(1, player.getX());
@@ -54,4 +54,4 @@ class ActorTest {
         assertEquals(1, skeleton.getY());
         assertEquals(skeleton, gameMap.getCell(2, 1).getActor());
     }
-}*/
+}

@@ -15,18 +15,22 @@ public abstract class Actor implements Drawable {
         this.damage = damage;
     }
 
-    public void move(int dx, int dy) {
-        if (isNeighborCellInvalid(dx, dy)) {
-            return;
+    public boolean move(int dx, int dy) {
+        Cell nextCell = cell.getNeighbor(dx, dy);
+
+        if (cell.getNeighbor(dx, dy).getActor() != null) {
+            attack(nextCell);
         }
 
-        Cell nextCell = cell.getNeighbor(dx, dy);
-        cell.setActor(null);
-        nextCell.setActor(this);
-        cell = nextCell;
+        if (isNeighbourCellInvalid(dx, dy)) {
+            return false;
+        }
+
+        setActorToNextCell(nextCell);
+        return true;
     }
 
-    public boolean isNeighborCellInvalid(int dx, int dy) {
+    public boolean isNeighbourCellInvalid(int dx, int dy) {
         String tileName = cell.getNeighbor(dx, dy).getType().getTileName();
         boolean isWalkable = tileName.equals("floor")
                 || tileName.equals("load")
@@ -70,4 +74,12 @@ public abstract class Actor implements Drawable {
     }
 
     public abstract void attack(Cell nextCell);
+
+    public abstract String toString();
+
+    private boolean isTargetCellValid(int dx, int dy) {
+        boolean validX = cell.getX() + dx < cell.getGameMap().getWidth();
+        boolean validY = cell.getY() + dy < cell.getGameMap().getHeight();
+        return validX && validY;
+    }
 }

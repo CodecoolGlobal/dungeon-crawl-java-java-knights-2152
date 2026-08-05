@@ -1,21 +1,21 @@
 package com.codecool.dungeoncrawl.logic;
 
+import com.codecool.dungeoncrawl.data.TerrainObjects.Arrow;
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
+import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainType;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.*;
-import com.codecool.dungeoncrawl.data.items.Armor;
-import com.codecool.dungeoncrawl.data.items.BaseballBat;
-import com.codecool.dungeoncrawl.data.items.HealthPotion;
-import com.codecool.dungeoncrawl.data.items.Sword;
+import com.codecool.dungeoncrawl.data.items.*;
 
 import java.io.InputStream;
 import java.util.Scanner;
 
 public class MapLoader {
 
-    public static GameMap loadMap() {
-        InputStream is = MapLoader.class.getResourceAsStream("/map.txt");
+    public static GameMap loadMap(int stage) {
+        InputStream is = MapLoader.class.getResourceAsStream("/map" + stage + ".txt");
         Scanner scanner = new Scanner(is);
         return loadMap(scanner);
     }
@@ -44,24 +44,60 @@ public class MapLoader {
                         case '#':
                             cell.setType(CellType.WALL);
                             break;
+                        case 'f':
+                            cell.setType(CellType.WALL);
+                            new TerrainObject(cell, TerrainType.TREE);
+                            break;
+                        case 'd':
+                            cell.setType(CellType.WALL);
+                            new TerrainObject(cell, TerrainType.DIFFTREE);
+                            break;
+                        case 'o':
+                            cell.setType(CellType.DOOR); // ternary operatorral megcsinalni, ha nincs key az inventoryba akk wall, ha van akk floor
+                            new TerrainObject(cell, TerrainType.DOOR);
+                            break;
+                        case 'v':
+                            cell.setType(CellType.WALL);
+                            new TerrainObject(cell, TerrainType.WATER);
+                            break;
+                        case '=':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.BRIDGE);
+                            break;
+                        case 'r':
+                            cell.setType(CellType.FLOOR);
+                            new TerrainObject(cell, TerrainType.ROAD);
+                            break;
                         case '.':
                             cell.setType(CellType.FLOOR);
                             break;
                         case 's':
                             cell.setType(CellType.FLOOR);
-                            new Skeleton(cell, MonsterType.DEFENSIVE, 10, 8);
+                            new Skeleton(cell, NpcType.DEFENSIVE, 10, 8);
                             break;
                         case 't':
                             cell.setType(CellType.FLOOR);
-                            new Turtle(cell, MonsterType.PEACEFUL, 3, 3);
+                            new Web(cell, NpcType.PEACEFUL, 6, 0);
                             break;
                         case 'g':
                             cell.setType(CellType.FLOOR);
-                            new Ghost(cell, MonsterType.AGGRESSIVE, 42, 5);
+                            new Ghost(cell, NpcType.AGGRESSIVE, 42, 5);
+                            break;
+                        case 'i':
+                            cell.setType(CellType.FLOOR);
+                            new Villager(cell, NpcType.COMMUNICATIVE, 1000, 0);
+                            break;
+                        case 'y':
+                            cell.setType(CellType.FLOOR);
+                            new Dobby(cell, NpcType.FRIENDLY, 100, 12);
                             break;
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
+                            break;
+                        case 'x':
+                            cell.setType(CellType.FLOOR);
+                            new Bomb(cell);
                             break;
                         case 'w':
                             cell.setType(CellType.FLOOR);
@@ -75,6 +111,10 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
                             break;
+                        case 'k':
+                            cell.setType(CellType.FLOOR);
+                            new Key(cell);
+                            break;
                         case 'm':
                             cell.setType(CellType.SAVE);
                             break;
@@ -84,6 +124,26 @@ public class MapLoader {
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
+                            break;
+                        case 'z':
+                            cell.setType(CellType.FLOOR);
+                            new FinalBoss(cell, NpcType.AGGRESSIVE, 100, 15);
+                            break;
+                        case '^':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.UP, -1);
+                            break;
+                        case 'ˇ':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.DOWN, 1);
+                            break;
+                        case '<':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.LEFT, -1);
+                            break;
+                        case '>':
+                            cell.setType(CellType.SAVE);
+                            new Arrow(cell, TerrainType.RIGHT, 1);
                             break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");

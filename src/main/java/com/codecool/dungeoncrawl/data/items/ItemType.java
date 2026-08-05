@@ -3,5 +3,7 @@ package com.codecool.dungeoncrawl.data.items;
 public enum ItemType {
     WEAPON,
     ARMOR,
-    HEALER
+    HEALER,
+    KEY,
+    EXTRA
 }

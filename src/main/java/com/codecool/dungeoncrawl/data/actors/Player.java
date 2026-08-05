@@ -1,6 +1,7 @@
 package com.codecool.dungeoncrawl.data.actors;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.items.*;
 
 import java.util.ArrayList;
@@ -11,15 +12,21 @@ public class Player extends Actor {
 
     private final List<Item> inventory;
     private int armory;
+    private boolean gotTheKey;
 
     public Player(Cell cell) {
-        super(cell, 10, 5);
+        super(cell, 100, 5);
         this.inventory = new ArrayList<>();
         this.armory = 0;
     }
 
     public String getTileName() {
         return "player";
+    }
+
+    @Override
+    public String toString() {
+        return "PLAYER";
     }
 
     public List<Item> getInventory() {
@@ -41,37 +48,38 @@ public class Player extends Actor {
     }
 
     @Override
-    public void move(int dx, int dy) {
+    public boolean move(int dx, int dy) {
+        if (getHealth() <= 0) return false;
+
         Cell nextCell = cell.getNeighbor(dx, dy);
-
-        if (cell.getNeighbor(dx, dy).getActor() instanceof Monster) {
-            attack(nextCell);
+        if (cell.getNeighbor(dx, dy).getTileName().equals("door")
+                && this.inventory.stream().anyMatch(item -> item.getTileName().equals("key"))) {
+            nextCell.setType(CellType.FLOOR);
         }
-
-        if (isNeighborCellInvalid(dx, dy)) {
-            return;
-        }
-
-        setActorToNextCell(nextCell);
-
-        addCellItemToInventory();
+        if (super.move(dx, dy)) addCellItemToInventory();
+        return true;
     }
 
     @Override
     public void attack(Cell nextCell) {
-        Actor attackedTarget = nextCell.getActor();
-        calculateAbilities();
+        Actor attackedTarget = nextCell.getActor() instanceof Npc ? nextCell.getActor() : null;
 
-        // Monster health lecsökken a mi damageünk számával
-        int monsterNewHealth = attackedTarget.getHealth() - getDamage();
-        attackedTarget.setHealth(monsterNewHealth);
+        if (attackedTarget instanceof Villager) {
+            return;
+        }
 
-        // Mi megsebződünk a monster damage számával mínusz az armor értéke
-        if (nextCell.getActor() instanceof Monster) {
+        if (attackedTarget != null) {
+            calculateAbilities();
+
+            // Monster health lecsökken a Player damage számával
+            int monsterNewHealth = attackedTarget.getHealth() - getDamage();
+            attackedTarget.setHealth(monsterNewHealth);
+
+            // Player megsebződik a Monster damage számával mínusz az armor értéke (ha nagyobb mint 0)
             if (monsterNewHealth > 0) {
-                setHealth(getHealth() - (nextCell.getActor()).getDamage() + armory);
+                setHealth(getHealth() - Math.max(attackedTarget.getDamage() - armory, 0));
             } else {
-                nextCell.setActor(null);
+                nextCell.setActor(null); // AttackTarget (Monster) dies
             }
         }
     }
@@ -82,19 +90,31 @@ public class Player extends Actor {
                 if (item.getAbility() >= getDamage()) {
                     setDamage(item.getAbility());
                 }
-            }
-            if (item.getItemType().equals(ItemType.ARMOR)) {
+            } else if (item.getItemType().equals(ItemType.ARMOR)) {
                 armory += item.getAbility();
+            } else if (item.getItemType().equals(ItemType.KEY)) {
+                this.gotTheKey = true;
             }
         }
-        System.out.println("Damage: " + getDamage());
-        System.out.println("Armory: " + armory);
     }
 
     private void addCellItemToInventory() {
-        if (cell.getItem() != null) {
-            addItem(cell.getItem());
+        Item item = cell.getItem();
+        if (item != null) {
+            switch (item.getItemType()) {
+                case HEALER -> setHealth(getHealth() + item.getAbility());
+                case WEAPON -> {
+                    addItem(item);
+                    setDamage(getDamage() + item.getAbility());
+                }
+                default -> addItem(item);
+            }
             cell.setItem(null);
         }
+    }
+
+    @Override
+    public boolean isNeighbourCellInvalid(int dx, int dy) {
+        return (!cell.getNeighbor(dx, dy).getType().equals(CellType.DOOR) || !gotTheKey) && super.isNeighbourCellInvalid(dx, dy);
     }
 }

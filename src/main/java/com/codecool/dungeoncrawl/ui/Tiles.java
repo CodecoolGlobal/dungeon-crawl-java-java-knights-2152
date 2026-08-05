@@ -25,17 +25,33 @@ public class Tiles {
     static {
         tileMap.put("empty", new Tile(0, 0));
         tileMap.put("wall", new Tile(10, 17));
-        tileMap.put("floor", new Tile(2, 0));
+        tileMap.put("floor", new Tile(4, 0));
         tileMap.put("player", new Tile(27, 0));
         tileMap.put("skeleton", new Tile(29, 6));
         tileMap.put("baseballBat", new Tile(0, 24));
         tileMap.put("sword", new Tile(1, 31));
         tileMap.put("armor", new Tile(0, 23));
         tileMap.put("healthPotion", new Tile(16, 25));
-        tileMap.put("turtle", new Tile(27, 5));
+        tileMap.put("web", new Tile(2, 15));
         tileMap.put("ghost", new Tile(27, 8));
-        tileMap.put("save", new Tile(24, 31));
-        tileMap.put("load", new Tile(30, 30));
+        tileMap.put("tree", new Tile(0,1));
+        tileMap.put("water", new Tile(8,5));
+        tileMap.put("bridge", new Tile(7,5));
+        tileMap.put("save", new Tile(26, 28));
+        tileMap.put("load", new Tile(25, 28));
+        tileMap.put("bridge", new Tile(6,5));
+        tileMap.put("road", new Tile(19,1));
+        tileMap.put("diffTree", new Tile(4,1));
+        tileMap.put("door", new Tile(3,9));
+        tileMap.put("key", new Tile(16,23));
+        tileMap.put("^", new Tile(28,20));
+        tileMap.put("ˇ", new Tile(30,20));
+        tileMap.put("<", new Tile(31,20));
+        tileMap.put(">", new Tile(29,20));
+        tileMap.put("villager", new Tile(24, 0));
+        tileMap.put("dobby", new Tile(29, 2));
+        tileMap.put("bomb", new Tile(13, 31));
+        tileMap.put("finalBoss", new Tile(28, 6));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

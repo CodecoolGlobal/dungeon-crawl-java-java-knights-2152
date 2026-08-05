@@ -116,18 +116,52 @@ public class GameDatabaseManager {
     private static char cellToChar(Cell cell) {
         if (cell.getActor() instanceof Skeleton) {
             return 's';
-        } else if (cell.getActor() instanceof Turtle) {
+        } else if (cell.getActor() instanceof Web) {
             return 't';
         } else if (cell.getActor() instanceof Ghost) {
             return 'g';
-        } else if (cell.getItem() instanceof Sword) {
+        } else if (cell.getActor() instanceof FinalBoss) {
+            return 'z';
+        }else if (cell.getActor() instanceof Dobby) {
+            return 'y';
+        }else if (cell.getActor() instanceof Villager) {
+            return 'i';
+        }else if (cell.getItem() instanceof Sword) {
             return 'w';
+        } else if (cell.getItem() instanceof Key) {
+            return 'k';
         } else if (cell.getItem() instanceof Armor) {
             return 'a';
         } else if (cell.getItem() instanceof BaseballBat) {
             return 'b';
         } else if (cell.getItem() instanceof HealthPotion) {
             return 'h';
+        } else if (cell.getItem() instanceof Bomb) {
+            return 'x';
+        }
+        else if (cell.getTerrainObject() != null) {
+            switch (cell.getTerrainObject().getTileName()) {
+                case "tree":
+                    return 'f';
+                case "diffTree":
+                    return 'd';
+                case "door":
+                    return 'o';
+                case "water":
+                    return 'v';
+                case "bridge":
+                    return '=';
+                case "road":
+                    return 'r';
+                case "^":
+                    return '^';
+                case "ˇ":
+                    return 'ˇ';
+                case "<":
+                    return '<';
+                case ">":
+                    return '>';
+            }
         }
 
         switch (cell.getType()) {
@@ -157,6 +191,9 @@ public class GameDatabaseManager {
             case "Baseball bat":
                 item = new BaseballBat(temporaryCell);
                 break;
+            case "Key":
+                item = new Key(temporaryCell);
+                break;
             case "Health potion":
                 item = new HealthPotion(temporaryCell);
                 break;
@@ -173,7 +210,7 @@ public class GameDatabaseManager {
         GameDatabaseManager manager = new GameDatabaseManager();
         manager.createTableIfNotExists();
 
-        // 1. Betöltjük az igazi map.txt-t
+        // 1. Betöltjük az igazi map1.txt-t
         GameMap originalMap = MapLoader.loadMap();
         Player originalPlayer = originalMap.getPlayer();
 
