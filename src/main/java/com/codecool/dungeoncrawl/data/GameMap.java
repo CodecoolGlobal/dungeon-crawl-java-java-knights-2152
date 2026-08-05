@@ -27,7 +27,7 @@ public class GameMap {
     }
 
     public Cell getCell(int x, int y) {
-        Cell result = cells[0][0];
+        Cell result = null;
         try {
             result = cells[x][y];
         } catch (IndexOutOfBoundsException ignored) { }

@@ -16,14 +16,15 @@ public abstract class Actor implements Drawable {
     }
 
     public boolean move(int dx, int dy) {
-        Cell nextCell = cell.getNeighbor(dx, dy);
-
-        if (cell.getNeighbor(dx, dy).getActor() != null) {
-            attack(nextCell);
+        if (isNeighbourCellInvalid(dx, dy)) {
+            System.out.println("Next cell invalid: " + dx + ", " + dy);
+            return false;
         }
 
-        if (isNeighbourCellInvalid(dx, dy)) {
-            return false;
+        Cell nextCell = cell.getNeighbor(dx, dy);
+
+        if (nextCell.getActor() != null) {
+            attack(nextCell);
         }
 
         setActorToNextCell(nextCell);
@@ -31,12 +32,14 @@ public abstract class Actor implements Drawable {
     }
 
     public boolean isNeighbourCellInvalid(int dx, int dy) {
-        String tileName = cell.getNeighbor(dx, dy).getType().getTileName();
+        Cell nextCell = cell.getNeighbor(dx, dy);
+        if (nextCell == null) return true;
+        String tileName = nextCell.getType().getTileName();
         boolean isWalkable = tileName.equals("floor")
                 || tileName.equals("load")
                 || tileName.equals("save");
 
-        return !isWalkable || cell.getNeighbor(dx, dy).getActor() != null;
+        return !isWalkable || nextCell.getActor() != null;
     }
 
     protected void setActorToNextCell(Cell nextCell) {
