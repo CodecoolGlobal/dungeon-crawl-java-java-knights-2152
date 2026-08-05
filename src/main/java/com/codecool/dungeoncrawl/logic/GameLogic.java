@@ -4,13 +4,14 @@ import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.GameMap;
 import com.codecool.dungeoncrawl.data.actors.Actor;
+import com.codecool.dungeoncrawl.data.actors.Player;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class GameLogic {
     private GameMap map;
+    private final Map<Integer, GameMap> maps = new HashMap<>();
     private final GameDatabaseManager databaseManager = new GameDatabaseManager();
     private int currentLevel;
     private Map<String, Integer> playerPosition;
@@ -73,12 +74,65 @@ public class GameLogic {
     }
 
     public void setCurrentLevel(int level) {
-        try {
-            this.map = MapLoader.loadMap(level);
-            this.currentLevel = level;
-        } catch (RuntimeException ignored) {
-
+        if (level < 1 || level > 3) {
+            throw new IllegalArgumentException("The level must be between 1 and 3.");
         }
+
+        this.map = maps.computeIfAbsent(level, MapLoader::loadMap);
+        this.currentLevel = level;
+    }
+
+    public void changeLevel(int targetLevel) {
+        validateLevelChange(targetLevel);
+
+        GameMap sourceMap = map;
+        GameMap targetMap = maps.computeIfAbsent(targetLevel, MapLoader::loadMap);
+        Player player = sourceMap.getPlayer();
+        Player defaultPlayer = targetMap.getPlayer();
+
+        if (defaultPlayer != null) {
+            defaultPlayer.getCell().setActor(null);
+        }
+
+        Cell entryCell = getEntryCell(currentLevel, targetLevel, targetMap);
+
+        sourceMap.setPlayer(null);
+        player.placeOn(entryCell);
+        targetMap.setPlayer(player);
+
+        map = targetMap;
+        currentLevel = targetLevel;
+    }
+
+    private void validateLevelChange(int targetLevel) {
+        if (targetLevel < 1 || targetLevel > 3) {
+            throw new IllegalArgumentException("The level must be between 1 and 3.");
+        }
+
+        if (Math.abs(targetLevel - currentLevel) != 1) {
+            throw new IllegalArgumentException("Only adjacent levels can be entered.");
+        }
+    }
+
+    private Cell getEntryCell(int sourceLevel, int targetLevel, GameMap targetMap) {
+        if (sourceLevel == 1 && targetLevel == 2) {
+            return targetMap.getCell(1, 5);
+        }
+        if (sourceLevel == 2 && targetLevel == 1) {
+            return targetMap.getCell(10, 1);
+        }
+        if (sourceLevel == 2 && targetLevel == 3) {
+            return targetMap.getCell(1, 1);
+        }
+        if (sourceLevel == 3 && targetLevel == 2) {
+            return targetMap.getCell(10, 5);
+        }
+
+        throw new IllegalArgumentException("There is no entrance for this level change.");
+    }
+
+    public GameState createGameState() {
+        return GameStateMapper.toGameState(currentLevel, maps);
     }
 
     public void setPlayerPosition(int x, int y) {

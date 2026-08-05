@@ -47,6 +47,12 @@ public class Player extends Actor {
         inventory.remove(item);
     }
 
+    public void placeOn(Cell targetCell) {
+        cell.setActor(null);
+        targetCell.setActor(this);
+        cell = targetCell;
+    }
+
     @Override
     public boolean move(int dx, int dy) {
         Cell nextCell = cell.getNeighbor(dx, dy);
