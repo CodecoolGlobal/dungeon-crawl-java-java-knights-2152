@@ -16,15 +16,15 @@ public abstract class Actor implements Drawable {
     }
 
     public boolean move(int dx, int dy) {
-        if (isNeighbourCellInvalid(dx, dy)) {
-            System.out.println("Next cell invalid: " + dx + ", " + dy);
-            return false;
-        }
-
         Cell nextCell = cell.getNeighbor(dx, dy);
+        if (nextCell == null) return false;
 
         if (nextCell.getActor() != null) {
             attack(nextCell);
+        }
+
+        if (isNeighbourCellInvalid(dx, dy)) {
+            return false;
         }
 
         setActorToNextCell(nextCell);

@@ -90,7 +90,7 @@ public class UI {
     private void handleLevelChange() {
         Cell playerCell = logic.getCell(logic.getPlayerPosition().get("X"), logic.getPlayerPosition().get("Y"));
         if (playerCell.getTerrainObject() instanceof Arrow) {
-            logic.setCurrentLevel(logic.getCurrentLevel() + ((Arrow) playerCell.getTerrainObject()).getDirection());
+            logic.changeLevel(logic.getCurrentLevel() + ((Arrow) playerCell.getTerrainObject()).getDirection());
         }
     }
 

@@ -130,19 +130,19 @@ public class MapLoader {
                             new FinalBoss(cell, NpcType.AGGRESSIVE, 100, 15);
                             break;
                         case '^':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.UP, -1);
                             break;
                         case 'ˇ':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.DOWN, 1);
                             break;
                         case '<':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.LEFT, -1);
                             break;
                         case '>':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.RIGHT, 1);
                             break;
                         default:
