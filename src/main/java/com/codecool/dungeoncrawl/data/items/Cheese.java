@@ -1,6 +1,7 @@
 package com.codecool.dungeoncrawl.data.items;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.actors.FinalBoss;
 import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.Player;
@@ -34,15 +35,12 @@ public class Cheese extends Item {
                 }
 
                 Cell targetCell = playerCell.getNeighbor(dx, dy);
+                Actor targetActor = targetCell.getActor();
                 targetCell.setItem(new Gas(targetCell));
 
-                if (targetCell.getActor() instanceof Npc) {
-                    if (targetCell.getActor() instanceof FinalBoss) {
-                        targetCell.getActor().setHealth(targetCell.getActor().getHealth() - 50);
-                    }
-                    targetCell.getActor().setHealth(0);
-                    targetCell.setActor(null);
-
+                if (targetActor instanceof Npc) {
+                    targetActor.setHealth(targetActor.getHealth() - 50);
+                    if (targetActor.getHealth() <= 0) targetCell.setActor(null);
                 }
             }
         }

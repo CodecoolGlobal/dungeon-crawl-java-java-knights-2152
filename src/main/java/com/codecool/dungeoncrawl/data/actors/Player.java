@@ -3,9 +3,11 @@ package com.codecool.dungeoncrawl.data.actors;
 import com.codecool.dungeoncrawl.data.Cell;
 import com.codecool.dungeoncrawl.data.CellType;
 import com.codecool.dungeoncrawl.data.items.*;
+import javafx.scene.control.Alert;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Player extends Actor {
@@ -13,6 +15,7 @@ public class Player extends Actor {
     private final List<Item> inventory;
     private int armory;
     private boolean gotTheKey;
+    private Map<String, Integer> previousStep;
 
     public Player(Cell cell) {
         super(cell, 100, 5);
@@ -72,6 +75,7 @@ public class Player extends Actor {
         Actor attackedTarget = nextCell.getActor() instanceof Npc ? nextCell.getActor() : null;
 
         if (attackedTarget instanceof Villager) {
+            showInformationPopup("The Villager says...", attackedTarget.talk());
             return;
         }
 
@@ -124,5 +128,14 @@ public class Player extends Actor {
     public boolean isNeighbourCellInvalid(int dx, int dy) {
         if (cell.getNeighbor(dx, dy) == null) return true;
         return (!cell.getNeighbor(dx, dy).getType().equals(CellType.DOOR) || !gotTheKey) && super.isNeighbourCellInvalid(dx, dy);
+    }
+
+    public void showInformationPopup(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+
+        alert.showAndWait();
     }
 }

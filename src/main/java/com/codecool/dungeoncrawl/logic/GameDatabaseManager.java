@@ -136,8 +136,8 @@ public class GameDatabaseManager {
             return 'b';
         } else if (cell.getItem() instanceof HealthPotion) {
             return 'h';
-        } else if (cell.getItem() instanceof Bomb) {
-            return 'x';
+        } else if (cell.getItem() instanceof Cheese) {
+            return 'e';
         }
         else if (cell.getTerrainObject() != null) {
             switch (cell.getTerrainObject().getTileName()) {
@@ -196,6 +196,9 @@ public class GameDatabaseManager {
                 break;
             case "Health potion":
                 item = new HealthPotion(temporaryCell);
+                break;
+            case "Cheese":
+                item = new Cheese(temporaryCell);
                 break;
             default:
                 throw new IllegalArgumentException("Ismeretlen item: " + itemName);

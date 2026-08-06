@@ -39,6 +39,6 @@ public class MainStage {
     }
 
     public void setMonstersHealthText(Actor[] actors) {
-        this.statusPane.setMonstersHealthLabels(actors);
+        this.statusPane.setNeighbourInfoLabels(actors);
     }
 }

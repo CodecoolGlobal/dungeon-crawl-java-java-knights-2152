@@ -2,17 +2,20 @@ package com.codecool.dungeoncrawl.ui.elements;
 
 import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.actors.Npc;
+import com.codecool.dungeoncrawl.data.actors.Villager;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 
 import java.util.Arrays;
 
 public class StatusPane {
-    public static final String[] DIRECTIONS = { "above: ", "below: ", "on the left: ", "on the right: " };
+    public static final String[] DIRECTIONS = {"above: ", "below: ", "on the left: ", "on the right: "};
     public static final int RIGHT_PANEL_WIDTH = 250;
     public static final int RIGHT_PANEL_PADDING = 10;
     private final GridPane ui;
@@ -83,13 +86,20 @@ public class StatusPane {
         playerDamageValueLabel.setText(text);
     }
 
-    public void setMonstersHealthLabels(Actor[] actors) {
+    public void setNeighbourInfoLabels(Actor[] actors) {
         hideMonstersHealthLabels();
 
         if (Arrays.stream(actors).anyMatch(actor -> actor instanceof Npc)) {
             StringBuilder text = new StringBuilder();
             for (int i = 0; i < actors.length; i++) {
-                if (actors[i] != null) text.append(actors[i].toString()).append(" ").append(DIRECTIONS[i]).append(actors[i].getHealth()).append("\n");
+                if (actors[i] != null) {
+                    boolean isEnemy = !(actors[i] instanceof Villager);
+                    if (isEnemy) {
+                        text.append(actors[i].toString()).append(" ").append(DIRECTIONS[i]).append(actors[i].getHealth()).append("\n");
+                    } else if (actors[i] instanceof Villager) {
+                        text.append("Move towards the Villager...");
+                    }
+                }
             }
             displayInfo();
             infoContent.setText(text.toString());
@@ -100,7 +110,8 @@ public class StatusPane {
         try {
             ui.getChildren().remove(infoLabel);
             ui.getChildren().remove(infoContent);
-        } catch (RuntimeException ignored) { }
+        } catch (RuntimeException ignored) {
+        }
     }
 
     private void displayInfo() {
@@ -109,6 +120,7 @@ public class StatusPane {
         ui.add(infoLabel, 0, 3);
 
         infoContent = new Label();
+        infoContent.setWrapText(true);
         ui.add(infoContent, 1, 3);
     }
 }
