@@ -4,18 +4,22 @@ import com.codecool.dungeoncrawl.data.TerrainObjects.TerrainObject;
 import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.items.Item;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class Cell implements Drawable {
     private CellType type;
     private Actor actor;
     private Item item;
     private TerrainObject terrainObject;
     private GameMap gameMap;
-    private int x, y;
+    private Map<String, Integer> coords;
 
     public Cell(GameMap gameMap, int x, int y, CellType type) {
         this.gameMap = gameMap;
-        this.x = x;
-        this.y = y;
+        this.coords = new HashMap<>();
+        this.coords.put("X", x);
+        this.coords.put("Y", y);
         this.type = type;
     }
 
@@ -42,7 +46,7 @@ public class Cell implements Drawable {
     public Item getItem() { return item; }
 
     public Cell getNeighbor(int dx, int dy) {
-        return gameMap.getCell(x + dx, y + dy);
+        return gameMap.getCell(getX() + dx, getY() + dy);
     }
 
     @Override
@@ -51,11 +55,11 @@ public class Cell implements Drawable {
     }
 
     public int getX() {
-        return x;
+        return coords.get("X");
     }
 
     public int getY() {
-        return y;
+        return coords.get("Y");
     }
 
     public void setTerrainObject(TerrainObject terrainObject) {

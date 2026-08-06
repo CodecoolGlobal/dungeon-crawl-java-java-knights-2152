@@ -7,7 +7,6 @@ import javafx.scene.control.Alert;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Player extends Actor {
@@ -15,7 +14,7 @@ public class Player extends Actor {
     private final List<Item> inventory;
     private int armory;
     private boolean gotTheKey;
-    private Map<String, Integer> previousStep;
+    private Dobby dobby;
 
     public Player(Cell cell) {
         super(cell, 100, 5);
@@ -24,7 +23,10 @@ public class Player extends Actor {
     }
 
     public String getTileName() {
-        return "player";
+        String baseName = "player";
+        String armory = (inventory.stream().anyMatch(item -> item.getItemType().equals(ItemType.WEAPON))) ? "Armed" : "Unarmed";
+        String protection = (inventory.stream().anyMatch(item -> item.getItemType().equals(ItemType.ARMOR))) ? "Protected" : "Unprotected";
+        return baseName.concat(armory).concat(protection);
     }
 
     @Override
@@ -50,14 +52,30 @@ public class Player extends Actor {
         if (item != null) inventory.remove(item);
     }
 
-    public void placeOn(Cell targetCell) {
-        cell.setActor(null);
+    public void restoreState(int health, int damage) {
+        setHealth(health);
+        setDamage(damage);
+        calculateAbilities();
+    }
+
+    @Override
+    public void setActorToNextCell(Cell targetCell) {
+        if (targetCell.getActor() instanceof Dobby && this.dobby == null) {
+            this.dobby = (Dobby) targetCell.getActor();
+            dobby.follow();
+        }
+        if (dobby != null) {
+            dobby.setActorToNextCell(this.cell);
+        } else {
+            cell.setActor(null);
+        }
         targetCell.setActor(this);
-        cell = targetCell;
+        this.cell = targetCell;
     }
 
     @Override
     public boolean move(int dx, int dy) {
+        if (getHealth() <= 0) return false;
         Cell nextCell = cell.getNeighbor(dx, dy);
         if (nextCell == null || getHealth() <= 0) return false;
         if (nextCell.getTileName().equals("door")
@@ -78,8 +96,11 @@ public class Player extends Actor {
             showInformationPopup("The Villager says...", attackedTarget.talk());
             return;
         }
+        if (attackedTarget instanceof Dobby && this.dobby == null) {
+            showInformationPopup("Dobby says...", attackedTarget.talk());
+        }
 
-        if (attackedTarget != null) {
+        if (attackedTarget != null && !(attackedTarget instanceof Dobby)) {
             calculateAbilities();
 
             // Monster health lecsökken a Player damage számával
@@ -90,12 +111,19 @@ public class Player extends Actor {
             if (monsterNewHealth > 0) {
                 setHealth(getHealth() - Math.max(attackedTarget.getDamage() - armory, 0));
             } else {
-                nextCell.setActor(null); // AttackTarget (Monster) dies
+                if (attackedTarget instanceof FinalBoss) killFinalBoss();
+                nextCell.setActor(null);
             }
         }
     }
 
+    public void killFinalBoss() {
+        if (dobby != null && dobby.isFollowing()) showInformationPopup("GAME OVER", "You killed the Final Boss and also freed Dobby :)\n YOU WON!");
+        else showInformationPopup("GAME OVER", "You killed the Final Boss but did not save Dobby :(\n YOU FAILED!");
+    }
+
     private void calculateAbilities() {
+        armory = 0;
         for (Item item : inventory) {
             if (item.getItemType().equals(ItemType.WEAPON)) {
                 if (item.getAbility() >= getDamage()) {
@@ -104,7 +132,7 @@ public class Player extends Actor {
             } else if (item.getItemType().equals(ItemType.ARMOR)) {
                 armory += item.getAbility();
             } else if (item.getItemType().equals(ItemType.KEY)) {
-                this.gotTheKey = true;
+                gotTheKey = true;
             }
         }
     }

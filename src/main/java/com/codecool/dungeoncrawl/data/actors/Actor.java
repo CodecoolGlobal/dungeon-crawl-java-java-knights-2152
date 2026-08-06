@@ -39,13 +39,13 @@ public abstract class Actor implements Drawable {
                 || tileName.equals("load")
                 || tileName.equals("save");
 
-        return !isWalkable || nextCell.getActor() != null;
+        return !isWalkable || (nextCell.getActor() != null && !(nextCell.getActor() instanceof Dobby));
     }
 
-    protected void setActorToNextCell(Cell nextCell) {
+    protected void setActorToNextCell(Cell targetCell) {
         cell.setActor(null);
-        nextCell.setActor(this);
-        cell = nextCell;
+        targetCell.setActor(this);
+        cell = targetCell;
     }
 
     public void setHealth(int health) {
