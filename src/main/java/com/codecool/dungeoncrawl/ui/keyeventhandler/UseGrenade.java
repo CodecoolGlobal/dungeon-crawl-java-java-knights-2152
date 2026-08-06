@@ -13,19 +13,19 @@ public class UseGrenade implements KeyHandler {
     public static final Set<KeyCode> CODES = Set.of(KeyCode.G);
 
     @Override
-    public boolean perform(KeyEvent event, GameMap map) {
+    public KeyCode perform(KeyEvent event, GameMap map) {
         if (CODES.contains(event.getCode())
                 && map.getPlayer().getHealth() > 0) {
 
             for (Item item : map.getPlayer().getInventory()) {
                 if (item instanceof Grenade grenade) {
                     grenade.use(map.getPlayer());
-                    return true;
+                    return event.getCode();
                 }
             }
         }
 
-        return false;
+        return null;
     }
 
     @Override

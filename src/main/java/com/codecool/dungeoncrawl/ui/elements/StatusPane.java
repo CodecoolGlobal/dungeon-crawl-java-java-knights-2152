@@ -22,8 +22,8 @@ public class StatusPane {
     private final Label inventoryListLabel;
     private final Label playerDamageTextLabel;
     private final Label playerDamageValueLabel;
-    private Label monstersHealthTextLabel;
-    private Label monstersHealthValuesLabel;
+    private Label infoLabel;
+    private Label infoContent;
 
     public StatusPane() {
         ui = new GridPane();
@@ -64,8 +64,7 @@ public class StatusPane {
         ui.add(inventoryTextLabel, 0, 2);
         ui.add(inventoryListLabel, 1, 2);
 
-
-        displayMonstersHealthLabels();
+        displayInfo();
 
         BorderPane borderPane = new BorderPane();
         borderPane.setRight(ui);
@@ -92,24 +91,24 @@ public class StatusPane {
             for (int i = 0; i < actors.length; i++) {
                 if (actors[i] != null) text.append(actors[i].toString()).append(" ").append(DIRECTIONS[i]).append(actors[i].getHealth()).append("\n");
             }
-            displayMonstersHealthLabels();
-            monstersHealthValuesLabel.setText(text.toString());
+            displayInfo();
+            infoContent.setText(text.toString());
         }
     }
 
     private void hideMonstersHealthLabels() {
         try {
-            ui.getChildren().remove(monstersHealthTextLabel);
-            ui.getChildren().remove(monstersHealthValuesLabel);
+            ui.getChildren().remove(infoLabel);
+            ui.getChildren().remove(infoContent);
         } catch (RuntimeException ignored) { }
     }
 
-    private void displayMonstersHealthLabels() {
-        monstersHealthTextLabel = new Label("Monsters HP: ");
-        monstersHealthTextLabel.setWrapText(true);
-        ui.add(monstersHealthTextLabel, 0, 3);
+    private void displayInfo() {
+        infoLabel = new Label("Info: ");
+        infoLabel.setWrapText(true);
+        ui.add(infoLabel, 0, 3);
 
-        monstersHealthValuesLabel = new Label();
-        ui.add(monstersHealthValuesLabel, 1, 3);
+        infoContent = new Label();
+        ui.add(infoContent, 1, 3);
     }
 }
