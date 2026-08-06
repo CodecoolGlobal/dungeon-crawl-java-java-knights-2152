@@ -1,6 +1,6 @@
 package com.codecool.dungeoncrawl.data.items;
 
-import com.codecool.dungeoncrawl.data.Cell
+import com.codecool.dungeoncrawl.data.Cell;
 
 public class Key extends Item {
 
