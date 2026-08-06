@@ -111,6 +111,10 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new HealthPotion(cell);
                             break;
+                        case 'e':
+                            cell.setType(CellType.FLOOR);
+                            new Grenade(cell);
+                            break;
                         case 'k':
                             cell.setType(CellType.FLOOR);
                             new Key(cell);

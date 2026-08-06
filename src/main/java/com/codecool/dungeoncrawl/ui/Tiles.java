@@ -50,7 +50,7 @@ public class Tiles {
         tileMap.put(">", new Tile(29,20));
         tileMap.put("villager", new Tile(24, 0));
         tileMap.put("dobby", new Tile(29, 2));
-        tileMap.put("bomb", new Tile(13, 31));
+        tileMap.put("grenade", new Tile(16, 31));
         tileMap.put("finalBoss", new Tile(28, 6));
     }
 
