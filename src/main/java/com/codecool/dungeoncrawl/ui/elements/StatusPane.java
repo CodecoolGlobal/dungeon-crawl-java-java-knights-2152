@@ -1,6 +1,7 @@
 package com.codecool.dungeoncrawl.ui.elements;
 
 import com.codecool.dungeoncrawl.data.actors.Actor;
+import com.codecool.dungeoncrawl.data.actors.Dobby;
 import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.Villager;
 import javafx.geometry.Insets;
@@ -92,11 +93,11 @@ public class StatusPane {
             StringBuilder text = new StringBuilder();
             for (int i = 0; i < actors.length; i++) {
                 if (actors[i] != null) {
-                    boolean isEnemy = !(actors[i] instanceof Villager);
+                    boolean isEnemy = !(actors[i] instanceof Villager) && !(actors[i] instanceof Dobby);
                     if (isEnemy) {
                         text.append(actors[i].toString()).append(" ").append(DIRECTIONS[i]).append(actors[i].getHealth()).append("\n");
                     } else if (actors[i] instanceof Villager) {
-                        text.append("Move towards the Villager...");
+                        text.append("Go closer to the Villager...");
                     }
                 }
             }

@@ -89,7 +89,7 @@ public class MapLoader {
                             break;
                         case 'y':
                             cell.setType(CellType.FLOOR);
-                            new Dobby(cell, NpcType.FRIENDLY, 100, 12);
+                            new Dobby(cell, NpcType.FRIENDLY, 1000, 12);
                             break;
                         case 'b':
                             cell.setType(CellType.FLOOR);

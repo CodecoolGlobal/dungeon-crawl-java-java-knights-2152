@@ -58,7 +58,7 @@ public class UI {
             KeyCode keyCodeActuallyPressed = keyHandler.perform(keyEvent, logic.getMap());
             if (keyCodeActuallyPressed != null) {
                 if ((logic.getPlayerDamage() > 0)) {
-                    if (keyCodeActuallyPressed.equals(KeyCode.G)) triggerAnotherRefresh(2500);
+                    if (keyCodeActuallyPressed.equals(KeyCode.G)) triggerAnotherRefresh();
                     logic.checkSaveOrLoad();
                     refresh();
                 }
@@ -75,8 +75,8 @@ public class UI {
                 Actor cellActor = cell.getActor();
                 if (cellActor != null && cellActor.getHealth() <= 0) cellActor = null;
                 if (cellActor != null) {
-                    Tiles.drawTile(context, cellActor, x, y);
                     if (cellActor instanceof Player) logic.setPlayerPosition(x, y);
+                    Tiles.drawTile(context, cellActor, x, y);
                     if ((cellActor instanceof Npc) && ((Npc) cellActor).getBehavior().equals(NpcType.AGGRESSIVE))
                         logic.getMap().aggressiveNpcPositions.add((Npc) cellActor);
                 } else if (cell.getItem() != null) {
@@ -105,7 +105,7 @@ public class UI {
     }
 
     private void setMonsterPositionsRefreshTimer() {
-        KeyFrame keyFrame = new KeyFrame(Duration.millis(2000),
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(1500),
                 event -> {
                     logic.getMap().updateAggressiveMonsterPositions();
                     refresh();
@@ -117,8 +117,8 @@ public class UI {
         timelines.get(0).play();
     }
 
-    private void triggerAnotherRefresh(int millis) {
-        KeyFrame keyFrame = new KeyFrame(Duration.millis(millis),
+    private void triggerAnotherRefresh() {
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(1500),
                 event -> {
                     refresh();
                     this.timelines.get(1).stop();

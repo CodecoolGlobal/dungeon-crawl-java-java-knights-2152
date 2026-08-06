@@ -29,18 +29,18 @@ public class Cheese extends Item {
 
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 1; dy++) {
-
                 if (dx == 0 && dy == 0) {
                     continue;
                 }
-
                 Cell targetCell = playerCell.getNeighbor(dx, dy);
                 Actor targetActor = targetCell.getActor();
                 targetCell.setItem(new Gas(targetCell));
-
                 if (targetActor instanceof Npc) {
                     targetActor.setHealth(targetActor.getHealth() - 50);
-                    if (targetActor.getHealth() <= 0) targetCell.setActor(null);
+                    if (targetActor.getHealth() <= 0) {
+                        if (targetActor instanceof FinalBoss) player.killFinalBoss();
+                        targetCell.setActor(null);
+                    }
                 }
             }
         }

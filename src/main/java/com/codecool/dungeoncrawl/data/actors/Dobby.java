@@ -27,4 +27,9 @@ public class Dobby extends Npc {
     public String toString() {
         return "DOBBY";
     }
+
+    @Override
+    public String talk() {
+        return "Dobby is following its Savior!";
+    }
 }

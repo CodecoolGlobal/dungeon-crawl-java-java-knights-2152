@@ -26,7 +26,10 @@ public class Tiles {
         tileMap.put("empty", new Tile(0, 0));
         tileMap.put("wall", new Tile(10, 17));
         tileMap.put("floor", new Tile(4, 0));
-        tileMap.put("player", new Tile(27, 0));
+        tileMap.put("playerUnarmedUnprotected", new Tile(25, 0));
+        tileMap.put("playerUnarmedProtected", new Tile(30, 0));
+        tileMap.put("playerArmedUnprotected", new Tile(26, 0));
+        tileMap.put("playerArmedProtected", new Tile(28, 0));
         tileMap.put("skeleton", new Tile(29, 6));
         tileMap.put("baseballBat", new Tile(0, 24));
         tileMap.put("sword", new Tile(1, 31));
@@ -36,7 +39,6 @@ public class Tiles {
         tileMap.put("ghost", new Tile(27, 8));
         tileMap.put("tree", new Tile(0,1));
         tileMap.put("water", new Tile(8,5));
-        tileMap.put("bridge", new Tile(7,5));
         tileMap.put("save", new Tile(26, 28));
         tileMap.put("load", new Tile(25, 28));
         tileMap.put("bridge", new Tile(6,5));

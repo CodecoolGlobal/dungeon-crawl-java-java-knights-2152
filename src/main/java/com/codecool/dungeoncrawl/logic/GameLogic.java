@@ -52,17 +52,27 @@ public class GameLogic {
     public void checkSaveOrLoad() {
         Cell currentCell = map.getPlayer().getCell();
         if (currentCell.getType() == CellType.SAVE) {
-            databaseManager.save(map);
-        } else if (currentCell.getType() == CellType.LOAD || map.getPlayer().getHealth() <= 0) {
+            databaseManager.save(GameStateMapper.toGameState(currentLevel, maps));
+        } else if (currentCell.getType() == CellType.LOAD) {
             loadSafeGame();
         }
     }
 
     public void loadSafeGame() {
-        GameMap loadedMap = databaseManager.load();
-        if (loadedMap != null) {
-            this.map = loadedMap;
+        GameState state = databaseManager.load();
+
+        if (state == null) {
+            return;
         }
+
+        RestoredGame restored = GameStateMapper.fromGameState(state);
+
+        maps.clear();
+        maps.putAll(restored.maps());
+
+        currentLevel = restored.currentLevel();
+        map = maps.get(currentLevel);
+        setPlayerPosition(map.getPlayer().getX(), map.getPlayer().getY());
     }
 
     public int getPlayerDamage() {
@@ -97,7 +107,7 @@ public class GameLogic {
         Cell entryCell = getEntryCell(currentLevel, targetLevel, targetMap);
 
         sourceMap.setPlayer(null);
-        player.placeOn(entryCell);
+        player.setActorToNextCell(entryCell);
         targetMap.setPlayer(player);
 
         map = targetMap;
@@ -129,10 +139,6 @@ public class GameLogic {
         }
 
         throw new IllegalArgumentException("There is no entrance for this level change.");
-    }
-
-    public GameState createGameState() {
-        return GameStateMapper.toGameState(currentLevel, maps);
     }
 
     public void setPlayerPosition(int x, int y) {
