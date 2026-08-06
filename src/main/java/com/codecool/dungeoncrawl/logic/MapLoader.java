@@ -81,7 +81,7 @@ public class MapLoader {
                             break;
                         case 'g':
                             cell.setType(CellType.FLOOR);
-                            new Ghost(cell, NpcType.AGGRESSIVE, 42, 5);
+                            new Ghost(cell, NpcType.AGGRESSIVE, 30, 5);
                             break;
                         case 'i':
                             cell.setType(CellType.FLOOR);
@@ -94,10 +94,6 @@ public class MapLoader {
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
-                            break;
-                        case 'x':
-                            cell.setType(CellType.FLOOR);
-                            new Bomb(cell);
                             break;
                         case 'w':
                             cell.setType(CellType.FLOOR);
@@ -113,7 +109,7 @@ public class MapLoader {
                             break;
                         case 'e':
                             cell.setType(CellType.FLOOR);
-                            new Grenade(cell);
+                            new Cheese(cell);
                             break;
                         case 'k':
                             cell.setType(CellType.FLOOR);

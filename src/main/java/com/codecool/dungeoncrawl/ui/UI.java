@@ -6,6 +6,7 @@ import com.codecool.dungeoncrawl.data.actors.Actor;
 import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.NpcType;
 import com.codecool.dungeoncrawl.data.actors.Player;
+import com.codecool.dungeoncrawl.data.items.ItemType;
 import com.codecool.dungeoncrawl.logic.GameLogic;
 import com.codecool.dungeoncrawl.ui.elements.MainStage;
 import com.codecool.dungeoncrawl.ui.keyeventhandler.KeyHandler;
@@ -19,6 +20,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public class UI {
@@ -27,7 +31,7 @@ public class UI {
     private MainStage mainStage;
     private GameLogic logic;
     private Set<KeyHandler> keyHandlers;
-    private Timeline timeline;
+    private List<Timeline> timelines;
 
     public UI(GameLogic logic, Set<KeyHandler> keyHandlers) {
         this.canvas = new Canvas(
@@ -37,6 +41,7 @@ public class UI {
         this.context = canvas.getGraphicsContext2D();
         this.mainStage = new MainStage(canvas);
         this.keyHandlers = keyHandlers;
+        this.timelines = new ArrayList<>();
     }
 
     public void setUpPain(Stage primaryStage) {
@@ -50,10 +55,13 @@ public class UI {
 
     private void onKeyPressed(KeyEvent keyEvent) {
         for (KeyHandler keyHandler : keyHandlers) {
-            if ((logic.getPlayerDamage() > 0 && keyHandler.perform(keyEvent, logic.getMap()))
-                    || (logic.getPlayerDamage() <= 0 && keyHandler.getCodes().equals(KeyCode.ENTER))) { // ENTER to be replaced with grenade trigger key
-                logic.checkSaveOrLoad();
-                refresh();
+            KeyCode keyCodeActuallyPressed = keyHandler.perform(keyEvent, logic.getMap());
+            if (keyCodeActuallyPressed != null) {
+                if ((logic.getPlayerDamage() > 0)) {
+                    if (keyCodeActuallyPressed.equals(KeyCode.G)) triggerAnotherRefresh(2500);
+                    logic.checkSaveOrLoad();
+                    refresh();
+                }
             }
         }
     }
@@ -65,6 +73,7 @@ public class UI {
             for (int y = 0; y < logic.getMapHeight(); y++) {
                 Cell cell = logic.getCell(x, y);
                 Actor cellActor = cell.getActor();
+                if (cellActor != null && cellActor.getHealth() <= 0) cellActor = null;
                 if (cellActor != null) {
                     Tiles.drawTile(context, cellActor, x, y);
                     if (cellActor instanceof Player) logic.setPlayerPosition(x, y);
@@ -72,6 +81,7 @@ public class UI {
                         logic.getMap().aggressiveNpcPositions.add((Npc) cellActor);
                 } else if (cell.getItem() != null) {
                     Tiles.drawTile(context, cell.getItem(), x, y);
+                    if (cell.getItem().getItemType().equals(ItemType.GAS)) cell.setItem(null);
                 } else if (cell.getTerrainObject() != null) {
                     Tiles.drawTile(context, cell.getTerrainObject(), x, y);
                 } else {
@@ -95,17 +105,30 @@ public class UI {
     }
 
     private void setMonsterPositionsRefreshTimer() {
-        KeyFrame keyFrame = new KeyFrame(Duration.millis(500),
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(2000),
                 event -> {
                     logic.getMap().updateAggressiveMonsterPositions();
                     refresh();
                 });
 
-        this.timeline = new Timeline(keyFrame);
-        timeline.setCycleCount(Timeline.INDEFINITE);
+        this.timelines.add(0, new Timeline(keyFrame));
+        timelines.get(0).setCycleCount(Timeline.INDEFINITE);
 
-        timeline.play();
+        timelines.get(0).play();
     }
 
+    private void triggerAnotherRefresh(int millis) {
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(millis),
+                event -> {
+                    refresh();
+                    this.timelines.get(1).stop();
+                    this.timelines.remove(1);
+                });
+
+        this.timelines.add(1, new Timeline(keyFrame));
+        this.timelines.get(1).setCycleCount(Timeline.INDEFINITE);
+
+        this.timelines.get(1).play();
+    }
 
 }

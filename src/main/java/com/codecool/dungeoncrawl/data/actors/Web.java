@@ -22,7 +22,4 @@ public class Web extends Npc {
         return "web";
     }
 
-    public String talk() {
-        return "Welcome traveler!";
-    }
 }

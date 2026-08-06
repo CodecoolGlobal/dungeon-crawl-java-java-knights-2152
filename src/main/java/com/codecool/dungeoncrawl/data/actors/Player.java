@@ -44,7 +44,7 @@ public class Player extends Actor {
     }
 
     public void removeItem(Item item) {
-        inventory.remove(item);
+        if (item != null) inventory.remove(item);
     }
 
     public void placeOn(Cell targetCell) {
@@ -60,6 +60,8 @@ public class Player extends Actor {
         if (nextCell.getTileName().equals("door")
                 && this.inventory.stream().anyMatch(item -> item.getTileName().equals("key"))) {
             nextCell.setType(CellType.FLOOR);
+            removeItem(inventory.stream().filter(item -> item.getItemType().equals(ItemType.KEY)).findFirst().orElse(null));
+            gotTheKey = false;
         }
         if (super.move(dx, dy)) addCellItemToInventory();
         return true;
