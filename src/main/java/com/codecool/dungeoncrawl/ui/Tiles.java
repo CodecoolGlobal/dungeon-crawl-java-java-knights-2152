@@ -50,6 +50,7 @@ public class Tiles {
         tileMap.put(">", new Tile(29,20));
         tileMap.put("villager", new Tile(24, 0));
         tileMap.put("dobby", new Tile(29, 2));
+        tileMap.put("grenade", new Tile(16, 31));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {
