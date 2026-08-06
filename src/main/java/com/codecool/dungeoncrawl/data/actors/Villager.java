@@ -21,6 +21,10 @@ public class Villager extends Npc {
     }
 
     public String talk() {
-        return "Welcome traveler! ";
+        return "\"Welcome, traveler! We need your help. Dobby has been captured by a fearsome monster and is being held in its lair. Rescue him before it's too late!\n" +
+                "\n" +
+                "Oh, and one more thing... Your mother asked me to remind you not to eat any cheese. You're lactose intolerant, but it's your choice. Take the risk if you want... just don't come near me afterwards!.\n" +
+                "\n" +
+                "Good luck!\"\n ";
     }
 }

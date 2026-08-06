@@ -1,20 +1,21 @@
 package com.codecool.dungeoncrawl.data.items;
 
 import com.codecool.dungeoncrawl.data.Cell;
+import com.codecool.dungeoncrawl.data.actors.FinalBoss;
 import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.Player;
 
-public class Grenade extends Item {
+public class Cheese extends Item {
 
-    public Grenade(Cell cell) {
+    public Cheese(Cell cell) {
         super(cell);
         this.itemType = ItemType.WEAPON;
-        this.itemName = "Grenade";
+        this.itemName = "Cheese";
     }
 
     @Override
     public String getTileName() {
-        return "grenade";
+        return "cheese";
     }
 
     @Override
@@ -36,6 +37,9 @@ public class Grenade extends Item {
                 targetCell.setItem(new Gas(targetCell));
 
                 if (targetCell.getActor() instanceof Npc) {
+                    if (targetCell.getActor() instanceof FinalBoss) {
+                        targetCell.getActor().setHealth(targetCell.getActor().getHealth() - 50);
+                    }
                     targetCell.getActor().setHealth(0);
                     targetCell.setActor(null);
 
