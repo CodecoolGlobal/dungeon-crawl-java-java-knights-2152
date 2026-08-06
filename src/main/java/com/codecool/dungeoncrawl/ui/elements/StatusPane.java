@@ -5,12 +5,7 @@ import com.codecool.dungeoncrawl.data.actors.Npc;
 import com.codecool.dungeoncrawl.data.actors.Villager;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.*;
 
 import java.util.Arrays;
 
@@ -44,19 +39,16 @@ public class StatusPane {
     }
 
     public BorderPane build() {
-        ui.setPrefWidth(RIGHT_PANEL_WIDTH);
         ui.setPadding(new Insets(RIGHT_PANEL_PADDING));
+        ui.setVgap(10);
 
         ColumnConstraints labelColumn = new ColumnConstraints();
         labelColumn.setMinWidth(90);
-        labelColumn.setPrefWidth(90);
 
         ColumnConstraints valueColumn = new ColumnConstraints();
         valueColumn.setHgrow(Priority.ALWAYS);
 
         ui.getColumnConstraints().addAll(labelColumn, valueColumn);
-
-        ui.setVgap(10);
 
         ui.add(healthTextLabel, 0, 0);
         ui.add(healthValueLabel, 1, 0);
@@ -69,8 +61,15 @@ public class StatusPane {
 
         displayInfo();
 
+        BorderPane root = new BorderPane();
+        root.setPrefWidth(RIGHT_PANEL_WIDTH);
+
+        root.setCenter(ui);
+        root.setBottom(createControlsPane());
+
         BorderPane borderPane = new BorderPane();
-        borderPane.setRight(ui);
+        borderPane.setRight(root);
+
         return borderPane;
     }
 
@@ -122,5 +121,40 @@ public class StatusPane {
         infoContent = new Label();
         infoContent.setWrapText(true);
         ui.add(infoContent, 1, 3);
+    }
+
+    private VBox createControlsPane() {
+        Label controlsLabel = new Label("Controls:");
+
+        GridPane controlsGrid = new GridPane();
+        controlsGrid.setHgap(10);
+        controlsGrid.setVgap(4);
+
+        addControlRow(controlsGrid, 0, "↑ / W", "Move up");
+        addControlRow(controlsGrid, 1, "↓ / S", "Move down");
+        addControlRow(controlsGrid, 2, "← / A", "Move left");
+        addControlRow(controlsGrid, 3, "→ / D", "Move right");
+        addControlRow(controlsGrid, 4, "G", "Special skill");
+
+        Label hint = new Label(
+                "To use your special skill, you have to own a piece of cheese. Be careful with it!"
+        );
+        hint.setWrapText(true);
+        hint.setMaxWidth(RIGHT_PANEL_WIDTH - 2 * RIGHT_PANEL_PADDING);
+
+        VBox controls = new VBox(8);
+        controls.setPadding(new Insets(10));
+        controls.getChildren().addAll(controlsLabel, controlsGrid, hint);
+
+        return controls;
+    }
+
+    private void addControlRow(GridPane grid, int row, String key, String description) {
+        Label keyLabel = new Label(key);
+
+        Label descriptionLabel = new Label(description);
+
+        grid.add(keyLabel, 0, row);
+        grid.add(descriptionLabel, 1, row);
     }
 }
