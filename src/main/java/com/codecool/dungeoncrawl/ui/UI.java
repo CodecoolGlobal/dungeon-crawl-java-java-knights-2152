@@ -67,7 +67,7 @@ public class UI {
                 Actor cellActor = cell.getActor();
                 if (cellActor != null) {
                     Tiles.drawTile(context, cellActor, x, y);
-                    if (cellActor instanceof Player) logic.refreshPlayerPosition(x, y);
+                    if (cellActor instanceof Player) logic.setPlayerPosition(x, y);
                     if ((cellActor instanceof Npc) && ((Npc) cellActor).getBehavior().equals(NpcType.AGGRESSIVE))
                         logic.getMap().aggressiveNpcPositions.add((Npc) cellActor);
                 } else if (cell.getItem() != null) {
@@ -88,9 +88,9 @@ public class UI {
     }
 
     private void handleLevelChange() {
-        Cell playerCell = logic.getCell(logic.getPlayerPosition().get(0), logic.getPlayerPosition().get(1));
+        Cell playerCell = logic.getCell(logic.getPlayerPosition().get("X"), logic.getPlayerPosition().get("Y"));
         if (playerCell.getTerrainObject() instanceof Arrow) {
-            logic.setCurrentLevel(logic.getCurrentLevel() + ((Arrow) playerCell.getTerrainObject()).getDirection());
+            logic.changeLevel(logic.getCurrentLevel() + ((Arrow) playerCell.getTerrainObject()).getDirection());
         }
     }
 

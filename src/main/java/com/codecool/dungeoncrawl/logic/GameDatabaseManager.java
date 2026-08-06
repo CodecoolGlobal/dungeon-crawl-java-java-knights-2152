@@ -120,7 +120,13 @@ public class GameDatabaseManager {
             return 't';
         } else if (cell.getActor() instanceof Ghost) {
             return 'g';
-        } else if (cell.getItem() instanceof Sword) {
+        } else if (cell.getActor() instanceof FinalBoss) {
+            return 'z';
+        }else if (cell.getActor() instanceof Dobby) {
+            return 'y';
+        }else if (cell.getActor() instanceof Villager) {
+            return 'i';
+        }else if (cell.getItem() instanceof Sword) {
             return 'w';
         } else if (cell.getItem() instanceof Key) {
             return 'k';
@@ -130,7 +136,10 @@ public class GameDatabaseManager {
             return 'b';
         } else if (cell.getItem() instanceof HealthPotion) {
             return 'h';
-        } else if (cell.getTerrainObject() != null) {
+        } else if (cell.getItem() instanceof Bomb) {
+            return 'x';
+        }
+        else if (cell.getTerrainObject() != null) {
             switch (cell.getTerrainObject().getTileName()) {
                 case "tree":
                     return 'f';

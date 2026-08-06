@@ -1,21 +1,14 @@
-25 20
-ddff.vvvvvvvvv.ffd.d#####
-ff...dvvvvvv.fd.r.sro...g
-.df.f.mvvvvvv..rrrrf#.t..
-d..dfrr======sr...d.#..tt
-.f.frsdfvvvvvd.r.f..#gt.h
-d..d.rd..vvvvv..r.d.#####
-.df.r.f.vvvvv.f.rs.dvvvvv
-dw..r..dvvvvv.d.r.ffvvvvv
-f.f..r.f.vvvvv.f.rfdlvvvv
-..dd.r..dvvvvvvd.sr..dvvv
-d.....r.lfvvvvvvaf.r.dvvv
-.#####.##dfvvvvv.d.r.f.vv
-.#g.t..g#d.dvvvvv.f.r..fv
-.#tt...t#.b.vvvvvvd.r.d.f
-.#ktt.t.#f.vvvvvvvvd.r.ff
-f########..vvvvvvvvfsr.d.
-..f.f.rrr.vvvvvvvvmrrd###
-r.@.rr...rs======rr...#tt
-drry.f<>ˇ^f.vvvv...d..#.t
-d..fs..d.ffvvvvvdfd...#..
+12 12
+lfavvv.fdh#.
+..s===...so>
+d.fvvvxf####
+..dfvvvd#tk#
+f...vvv.stt#
+df.s===.####
+###dvvv..f.m
+i.#.vvvv...d
+....fbvvvf..
+###.d.fvvv..
+@...f..s===.
+f.d...fdvvvv
+

@@ -86,12 +86,18 @@ public class MapLoader {
                         case 'i':
                             cell.setType(CellType.FLOOR);
                             new Villager(cell, NpcType.COMMUNICATIVE, 1000, 0);
+                            break;
                         case 'y':
                             cell.setType(CellType.FLOOR);
                             new Dobby(cell, NpcType.FRIENDLY, 100, 12);
+                            break;
                         case 'b':
                             cell.setType(CellType.FLOOR);
                             new BaseballBat(cell);
+                            break;
+                        case 'x':
+                            cell.setType(CellType.FLOOR);
+                            new Bomb(cell);
                             break;
                         case 'w':
                             cell.setType(CellType.FLOOR);
@@ -123,20 +129,24 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
                             break;
+                        case 'z':
+                            cell.setType(CellType.FLOOR);
+                            new FinalBoss(cell, NpcType.AGGRESSIVE, 100, 15);
+                            break;
                         case '^':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.UP, -1);
                             break;
                         case 'ˇ':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.DOWN, 1);
                             break;
                         case '<':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.LEFT, -1);
                             break;
                         case '>':
-                            cell.setType(CellType.SAVE);
+                            cell.setType(CellType.FLOOR);
                             new Arrow(cell, TerrainType.RIGHT, 1);
                             break;
                         default:

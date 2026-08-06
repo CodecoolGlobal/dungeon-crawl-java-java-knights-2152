@@ -47,12 +47,17 @@ public class Player extends Actor {
         inventory.remove(item);
     }
 
+    public void placeOn(Cell targetCell) {
+        cell.setActor(null);
+        targetCell.setActor(this);
+        cell = targetCell;
+    }
+
     @Override
     public boolean move(int dx, int dy) {
-        if (getHealth() <= 0) return false;
-
         Cell nextCell = cell.getNeighbor(dx, dy);
-        if (cell.getNeighbor(dx, dy).getTileName().equals("door")
+        if (nextCell == null || getHealth() <= 0) return false;
+        if (nextCell.getTileName().equals("door")
                 && this.inventory.stream().anyMatch(item -> item.getTileName().equals("key"))) {
             nextCell.setType(CellType.FLOOR);
         }
@@ -115,6 +120,7 @@ public class Player extends Actor {
 
     @Override
     public boolean isNeighbourCellInvalid(int dx, int dy) {
+        if (cell.getNeighbor(dx, dy) == null) return true;
         return (!cell.getNeighbor(dx, dy).getType().equals(CellType.DOOR) || !gotTheKey) && super.isNeighbourCellInvalid(dx, dy);
     }
 }
