@@ -58,7 +58,7 @@ public class UI {
             KeyCode keyCodeActuallyPressed = keyHandler.perform(keyEvent, logic.getMap());
             if (keyCodeActuallyPressed != null) {
                 if ((logic.getPlayerDamage() > 0)) {
-                    if (keyCodeActuallyPressed.equals(KeyCode.G)) triggerAnotherRefresh(1000);
+                    if (keyCodeActuallyPressed.equals(KeyCode.G)) triggerAnotherRefresh(2500);
                     logic.checkSaveOrLoad();
                     refresh();
                 }
@@ -105,7 +105,7 @@ public class UI {
     }
 
     private void setMonsterPositionsRefreshTimer() {
-        KeyFrame keyFrame = new KeyFrame(Duration.millis(1000),
+        KeyFrame keyFrame = new KeyFrame(Duration.millis(2000),
                 event -> {
                     logic.getMap().updateAggressiveMonsterPositions();
                     refresh();
