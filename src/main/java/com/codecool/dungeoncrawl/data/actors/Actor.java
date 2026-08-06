@@ -80,6 +80,10 @@ public abstract class Actor implements Drawable {
 
     public abstract String toString();
 
+    public String talk() {
+        return null;
+    }
+
     private boolean isTargetCellValid(int dx, int dy) {
         boolean validX = cell.getX() + dx < cell.getGameMap().getWidth();
         boolean validY = cell.getY() + dy < cell.getGameMap().getHeight();
