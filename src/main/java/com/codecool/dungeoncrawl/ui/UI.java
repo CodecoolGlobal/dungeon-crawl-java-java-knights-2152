@@ -65,6 +65,7 @@ public class UI {
             for (int y = 0; y < logic.getMapHeight(); y++) {
                 Cell cell = logic.getCell(x, y);
                 Actor cellActor = cell.getActor();
+                if (cellActor != null && cellActor.getHealth() <= 0) cellActor = null;
                 if (cellActor != null) {
                     Tiles.drawTile(context, cellActor, x, y);
                     if (cellActor instanceof Player) logic.setPlayerPosition(x, y);

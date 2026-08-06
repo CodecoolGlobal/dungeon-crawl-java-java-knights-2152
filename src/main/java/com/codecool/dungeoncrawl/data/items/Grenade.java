@@ -33,9 +33,12 @@ public class Grenade extends Item {
                 }
 
                 Cell targetCell = playerCell.getNeighbor(dx, dy);
+                targetCell.setItem(new Gas(targetCell));
 
                 if (targetCell.getActor() instanceof Npc) {
                     targetCell.getActor().setHealth(0);
+                    targetCell.setActor(null);
+
                 }
             }
         }

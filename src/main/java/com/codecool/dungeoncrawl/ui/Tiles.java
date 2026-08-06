@@ -52,6 +52,7 @@ public class Tiles {
         tileMap.put("dobby", new Tile(29, 2));
         tileMap.put("grenade", new Tile(16, 31));
         tileMap.put("finalBoss", new Tile(28, 6));
+        tileMap.put("gas", new Tile(19, 1));
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

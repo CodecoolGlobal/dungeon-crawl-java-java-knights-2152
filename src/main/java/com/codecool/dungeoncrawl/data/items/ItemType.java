@@ -5,5 +5,6 @@ public enum ItemType {
     ARMOR,
     HEALER,
     KEY,
+    GAS,
     EXTRA
 }
