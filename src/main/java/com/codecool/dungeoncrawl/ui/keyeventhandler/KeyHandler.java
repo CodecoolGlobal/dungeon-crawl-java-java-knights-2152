@@ -7,6 +7,6 @@ import javafx.scene.input.KeyEvent;
 import java.util.Set;
 
 public interface KeyHandler {
-    boolean perform(KeyEvent event, GameMap map);
+    KeyCode perform(KeyEvent event, GameMap map);
     Set<KeyCode> getCodes();
 }

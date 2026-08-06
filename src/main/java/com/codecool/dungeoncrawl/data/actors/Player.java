@@ -61,6 +61,7 @@ public class Player extends Actor {
                 && this.inventory.stream().anyMatch(item -> item.getTileName().equals("key"))) {
             nextCell.setType(CellType.FLOOR);
             removeItem(inventory.stream().filter(item -> item.getItemType().equals(ItemType.KEY)).findFirst().orElse(null));
+            gotTheKey = false;
         }
         if (super.move(dx, dy)) addCellItemToInventory();
         return true;

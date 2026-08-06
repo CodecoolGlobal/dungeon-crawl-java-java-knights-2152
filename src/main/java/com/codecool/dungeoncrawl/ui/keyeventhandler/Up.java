@@ -10,12 +10,12 @@ public class Up implements KeyHandler {
     public static final Set<KeyCode> CODES = Set.of(KeyCode.UP, KeyCode.W);
 
     @Override
-    public boolean perform(KeyEvent event, GameMap map) {
+    public KeyCode perform(KeyEvent event, GameMap map) {
         if (CODES.contains(event.getCode()) && map.getPlayer().getHealth() > 0) {
             map.getPlayer().move(0, -1);
-            return true;
+            return event.getCode();
         }
-        return false;
+        return null;
     }
 
     @Override

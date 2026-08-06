@@ -1,7 +1,6 @@
 package com.codecool.dungeoncrawl.data.items;
 
-import com.codecool.dungeoncrawl.data.Cell;
-import com.codecool.dungeoncrawl.data.actors.Player;
+import com.codecool.dungeoncrawl.data.Cell
 
 public class Key extends Item {
 
@@ -9,12 +8,6 @@ public class Key extends Item {
         super(cell);
         this.itemType = ItemType.KEY;
         this.itemName = "Key";
-    }
-
-    public void use(Player player) {
-        Cell playerCell = player.getCell();
-
-        player.removeItem(this);
     }
 
     @Override
